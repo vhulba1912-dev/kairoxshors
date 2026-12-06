@@ -8,6 +8,7 @@ python make.py voice ep03_bear          # TTS (Phonon "Easton") -> vo/*.wav + ti
 python make.py retime ep03_bear         # re-apply gaps only, no TTS
 python make.py stills ep03_bear         # sheet.png, one frame per shot (check framing here first)
 python make.py render ep03_bear --wait  # video.mp4 (background; log + ETA in render.log)
+python make.py render ep03_bear --draft --wait  # quick look: video_draft.mp4, 540x960@15, ep02 = 142 s vs ~530 s final (27%)
 python make.py mix ep03_bear            # mix.wav -> <ep>.mp4 at fixed gain (no loudnorm)
 python make.py qa ep03_bear             # black/frozen, loop PSNR, LUFS/TP, caption safe zone, SFX sync, qa_sheet.png
 python make.py package ep03_bear        # cover.png + package.md (title, backups, description, tags)
