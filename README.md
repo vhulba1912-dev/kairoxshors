@@ -12,6 +12,7 @@ python make.py mix ep03_bear            # mix.wav -> <ep>.mp4 at fixed gain (no 
 python make.py qa ep03_bear             # black/frozen, loop PSNR, LUFS/TP, caption safe zone, SFX sync, qa_sheet.png
 python make.py package ep03_bear        # cover.png + package.md (title, backups, description, tags)
 python make.py all ep03_bear            # everything above
+uv run -q --with pytest --with numpy python -m pytest tests -q   # tests
 ```
 Needs `uv`, `ffmpeg`, `npm i` (three.js) at the root. Windows uses local Chrome + D3D11 (`engine/serve.py LAUNCH`); Linux uses SwiftShader.
 Character sheets: `ROOT=. uv run -q --with playwright python engine/csheet.py all|cmp out.png`.
