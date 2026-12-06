@@ -1,5 +1,5 @@
 """Frame renderer. python engine/shot.py <episode> stills <t...>   -> episodes/<ep>/stills/sNN.jpg + sheet.png
-                    python engine/shot.py <episode> video [start end] -> episodes/<ep>/video.mp4 (prints progress + ETA)
+                    python engine/shot.py <episode> video [--draft] [--range a b] -> video.mp4 (draft: video_draft.mp4, 540x960@15)
                     python engine/shot.py <episode> cover <t>       -> episodes/<ep>/cover.png (no captions/overlays/watermark)"""
 import sys,os,subprocess,base64,time,json
 sys.path.insert(0,os.path.dirname(__file__))
@@ -7,11 +7,12 @@ import serve
 from playwright.sync_api import sync_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.environ['ROOT']=ROOT
 ep,mode=sys.argv[1],sys.argv[2];EPD=os.path.join(ROOT,'episodes',ep)
+A=[x for x in sys.argv[3:] if x not in('--draft','--range')];DRAFT='--draft' in sys.argv  # video: [--draft] [--range a b | a b]
 s,u=serve.start()
 with sync_playwright() as p:
     b=p.chromium.launch(**serve.LAUNCH);g=b.new_page(viewport={'width':1080,'height':1920});e=[]
     g.on('pageerror',lambda x:e.append(str(x)));g.on('console',lambda m:m.type=='error' and e.append(m.text))
-    g.goto(u+'engine/index.html?ep='+ep)
+    g.goto(u+'engine/index.html?ep='+ep+('&draft=1' if DRAFT else ''))
     try:g.wait_for_function('window.ready',timeout=60000)
     finally:
         if e:print('ERRORS',e)
@@ -36,11 +37,12 @@ with sync_playwright() as p:
         for t in [float(x) for x in sys.argv[3:]]:g.evaluate(f'render({t})');out.append(g.evaluate('window.CAPBOX'))
         print(json.dumps(out))
     else:
-        END=g.evaluate('END');N=int(END*30);a=int(float(sys.argv[3])*30) if len(sys.argv)>3 else 0;z=int(float(sys.argv[4])*30) if len(sys.argv)>4 else N
-        outp=EPD+('/video.mp4' if (a,z)==(0,N) else f'/part_{a}_{z}.mp4')
-        ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -framerate 30 -i - -c:v libx264 -crf 17 -pix_fmt yuv420p "{outp}"',stdin=subprocess.PIPE,shell=True);t0=time.time()
+        FPS=15 if DRAFT else 30;END=g.evaluate('END');N=int(END*FPS);a=int(float(A[0])*FPS) if A else 0;z=int(float(A[1])*FPS) if len(A)>1 else N
+        outp=EPD+('/video_draft.mp4' if DRAFT else '/video.mp4' if (a,z)==(0,N) else f'/part_{a}_{z}.mp4')
+        vf='-vf scale=540:960 -crf 23' if DRAFT else '-crf 17'
+        ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -framerate {FPS} -i - {vf} -c:v libx264 -pix_fmt yuv420p "{outp}"',stdin=subprocess.PIPE,shell=True);t0=time.time()
         for f in range(a,z):
-            ff.stdin.write(get(f/30))
+            ff.stdin.write(get(f/FPS,.85 if DRAFT else .94))
             if (f-a)%60==0 and f>a:el=time.time()-t0;print(f'{f-a}/{z-a} frames, {el:.0f}s, ETA {el/(f-a)*(z-f):.0f}s',flush=True)
         ff.stdin.close();ff.wait();print('done',outp,round(time.time()-t0),'s',e[:3])
 s.shutdown()

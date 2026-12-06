@@ -87,7 +87,7 @@ def like(ctx):
     mx,mz=A(ctx,'meet');nx,nz=A(ctx,'nest');h=sz(ctx,'H');sh=[{'at':T(ctx,ctx['start']),'light':ctx['light'],'blur':7,'world':{'nestEgg0':False},
         'cam':push([mx-.1,1.95,mz+.6],[.5,.2,-6.6],[.4,.15,-5.6],44),
         'chars':[{'id':'K','x':mx-.1,'z':mz+.6,'mood':'happy','hold':1,'holdChick':[[0,'curious'],[.9,'joy']],'look':-8}],
-        'over':[{'type':'like','hit':.5,'y':250,'hy':1750},{'type':'word','from':.62,'text':'pls?','anchor':'K','dy':-.05,'dx':-230,'size':64,'bubble':1,'color':'#ff8a2a','rot':-.08,'rise':10}]}]
+        'over':[{'type':'like','hit':.5,'y':250,'hy':1750},{'type':'word','from':.62,'text':'pls?','anchor':'K','dy':-.42,'dx':-320,'size':64,'bubble':1,'color':'#ff8a2a','rot':-.08,'rise':10}]}]
     sfx=[{'name':'click','at':T(ctx,ctx['start']+.44),'amp':.45},{'name':'pop','at':T(ctx,ctx['start']+.52),'amp':.24}]
     if ctx['next']-ctx['end']>=0.4:  # the boss notices them, in the held gap after the line
         sh.append({'at':T(ctx,ctx['end']+.04),'light':ctx['light'],'blur':8,'world':{'nestEgg0':False},'cam':push([nx,1.55*h,nz],[0,1.0*h,-6.8*h],[0,.95*h,-5.6*h],40,punch=[.38]),

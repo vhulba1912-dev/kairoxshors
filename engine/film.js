@@ -113,7 +113,7 @@ window.render=(t,opt={})=>{let i=0;while(i+1<SH.length&&t>=SH[i+1].s0)i++;
  g.clearRect(0,0,1080,1920);
  LASTBLUR=info.blur||0;
  if(info.blur){cam.layers.set(0);r.render(S,cam);g.filter=`blur(${info.blur}px)`;g.drawImage(r.domElement,-20,-36,1120,1992);g.filter='none';S.background=null;r.setClearColor(0,0);cam.layers.set(1);r.render(S,cam);g.drawImage(r.domElement,-20,-36,1120,1992);S.background=bg;}
- else{cam.layers.enableAll();r.render(S,cam);g.drawImage(r.domElement,0,0);}
+ else{cam.layers.enableAll();r.render(S,cam);g.drawImage(r.domElement,0,0,1080,1920);}
  for(const w of WHIP){const q=t-w;if(Math.abs(q)<.13){const k=1-Math.abs(q)/.13,c=document.createElement('canvas');c.width=1080;c.height=1920;c.getContext('2d').drawImage(out,0,0);g.filter=`blur(${k*28}px)`;g.globalAlpha=.9;g.drawImage(c,(q<0?-1:1)*k*k*480,0);g.filter='none';g.globalAlpha=1;}}
  if(info.rays&&(!opt.clean||opt.cover))O.T.rays(typeof info.rays=='object'?info.rays:{},0,t);
  if(info.look=='dusk'||info.look=='night')O.fireflies(t,POL?40:26);

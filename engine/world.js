@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 export const rnd=i=>{const v=Math.sin(i*91.7)*4375.5;return v-Math.floor(v);};
 export async function buildBase(C,polish){
- const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(1080,1920,false);r.shadowMap.enabled=true;
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);const DR=new URLSearchParams(location.search).has('draft');r.setSize(DR?540:1080,DR?960:1920,false);r.shadowMap.enabled=true;
  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,540/960,.1,500);
  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
  S.background=tex(8,512,(g,w,h)=>{const G=g.createLinearGradient(0,0,0,h);G.addColorStop(0,C.skyTop);G.addColorStop(.65,C.skyHorizon);g.fillStyle=G;g.fillRect(0,0,w,h);});
@@ -39,7 +39,7 @@ export async function buildBase(C,polish){
  for(let i=0;i<70;i++){const x=(rnd(i)-.5)*38,z=58+rnd(i+99)*40;if(Math.abs(x)<7&&z<80||x>3&&x<13&&z<66||x>-14&&x<2&&z<70)continue;const s=.8+rnd(i+7)*.8;box(.7*s,2.4*s,.7*s,C.fence,x,1.2*s,z);for(let k=0;k<3;k++)add(new THREE.ConeGeometry((2.1-k*.5)*s,2*s,7),mat(C.foliage),x,(2.9+k*1.15)*s,z,.22);}
  const eggMat=mat(C.text);function egg(x,z,s=1,y=0){const e=add(new THREE.SphereGeometry(.42*s,20,16),eggMat,x,y+.52*s,z,.1);e.scale.y=1.3;return e;}
  const nestEggs=[];for(const[x,z]of[[-6,63],[6,66]]){const n=add(new THREE.TorusGeometry(1.7,.45,10,28),mat(C.nest),x,.35,z,.14);n.rotation.x=Math.PI/2;n.traverse(o=>o.layers.set(1));for(let i=0;i<22;i++){const a=i*.9,s=box(1.1,.1,.1,i%2?C.wallSeam:C.reward,x+Math.cos(a)*1.7,.62+(i%3)*.1,z+Math.sin(a)*1.7,0);s.rotation.y=-a+1.2+(i%5)*.2;s.traverse(o=>o.layers.set(1));}const e=egg(x,z,1.5);e.traverse(o=>o.layers.set(1));nestEggs.push(e);}
- [[-3,32],[2,36],[6,31],[-8,38],[9,39],[0,42]].forEach(([x,z])=>egg(x,z));
+ [[-3,32],[2,36],[6,31],[-8,38],[9,39],[4,44]].forEach(([x,z])=>egg(x,z));
  // ---- film additions: light looks, clouds, grass
  S.traverse(o=>{if(o.isLight)o.layers.enableAll();});
  const sky=(a,b,c,stars=0)=>tex(8*(stars?64:1),512,(g,w,h)=>{const G=g.createLinearGradient(0,0,0,h);G.addColorStop(0,a);G.addColorStop(.45,b);G.addColorStop(.68,c);g.fillStyle=G;g.fillRect(0,0,w,h);

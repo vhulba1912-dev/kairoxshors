@@ -65,9 +65,9 @@ def build(ep,seed=None):
     st=C.compile_story(B,timing(ep),seed if seed is not None else sum(map(ord,ep)))
     json.dump(st,open(d+'/story.json','w'),indent=1,ensure_ascii=False);print('story',len(st['shots']),'shots');stills(ep)
 def stills(ep):run(UVP+['engine/shot.py',ep,'stills']+[str(t) for t in shot_times(ep)])
-def render(ep,wait=False):
-    log=D(ep)+'/render.log';N=int(timing(ep)['end']*30)
-    p=subprocess.Popen(UVP+['engine/shot.py',ep,'video'],cwd=ROOT,stdout=open(log,'w'),stderr=subprocess.STDOUT)
+def render(ep,wait=False,draft=False):
+    log=D(ep)+'/render.log';N=int(timing(ep)['end']*(15 if draft else 30))
+    p=subprocess.Popen(UVP+['engine/shot.py',ep,'video']+(['--draft'] if draft else []),cwd=ROOT,stdout=open(log,'w'),stderr=subprocess.STDOUT)
     print(f'rendering {N} frames in the background (pid {p.pid}); log: {log}. Expect ~{N*0.55/60:.0f} min here, faster with a GPU.',flush=True)
     if wait:
         while p.poll() is None:
@@ -121,7 +121,9 @@ def qa(ep):
     print('beat sheet',d+'/qa_sheet.png','loop frames',d+'/loop.png')
     return ok
 def package(ep):
-    d=D(ep);S=json.load(open(d+'/story.json'));P=S.get('package',{})
+    d=D(ep);v=d+'/video.mp4'
+    if not os.path.exists(v) or subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=height','-of','csv=p=0',v],capture_output=True,text=True).stdout.strip()!='1920':sys.exit('draft video, render final first')
+    S=json.load(open(d+'/story.json'));P=S.get('package',{})
     if 'coverShot' in S:run(UVP+['engine/shot.py',ep,'cover',str(S['coverShot'].get('t',1.0)),'shot'])
     if 'coverShotB' in S:run(UVP+['engine/shot.py',ep,'cover',str(S['coverShotB'].get('t',1.0)),'shotB'])
     if 'coverShot' not in S and 'cover' in S:run(UVP+['engine/shot.py',ep,'cover',str(T(ep,S['cover']))])
@@ -164,7 +166,7 @@ if __name__=='__main__':
     elif c=='align':align(ep)
     elif c=='retime':run(['python3','engine/audio.py','retime',ep])
     elif c=='stills':stills(ep)
-    elif c=='render':render(ep,'--wait' in sys.argv)
+    elif c=='render':render(ep,'--wait' in sys.argv,'--draft' in sys.argv)
     elif c=='mix':mix(ep)
     elif c=='qa':sys.exit(0 if qa(ep) else 1)
     elif c=='package':package(ep)
