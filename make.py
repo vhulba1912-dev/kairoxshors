@@ -1,5 +1,6 @@
 """Kairox Shorts maker.  python make.py <cmd> <episode>
   new <ep> [--from ep02_hatched]  scaffold episodes/<ep>/ from episodes/_template (or another episode)
+  build <ep>     beats.json -> voice (if lines changed) -> story.json (engine/compile.py) -> stills
   voice <ep>     narration (Kokoro or Phonon) -> vo/*.wav + timing.json, then align (word timings for captions + misheard-word check)
   retime <ep>    re-apply gaps only;  align <ep>  re-run the word timings
   stills <ep>    contact sheet of every shot (+0.35 s into each)       -> sheet.png
@@ -30,6 +31,17 @@ def voice(ep):
     ko=json.load(open(D(ep)+'/story.json')).get('voice',{}).get('engine')=='kokoro'
     run(['uv','run','-q']+(['--python','3.12','--with','kokoro','--with','soundfile'] if ko else ['--with','ptts'])+['--with','numpy','python','engine/audio.py','voice',ep]);align(ep)
 def align(ep):run(['uv','run','-q','--with','faster-whisper','--with','av<14','python','engine/align.py',ep])
+def build(ep,seed=None):
+    """beats.json -> voice (only if the spoken lines changed) -> story.json via engine/compile.py -> stills"""
+    import hashlib;sys.path.insert(0,E);import compile as C
+    d=D(ep);B=json.load(open(d+'/beats.json'));L=C.lines_from_beats(B);h=hashlib.sha1(json.dumps(L,sort_keys=True).encode()).hexdigest()
+    hf=d+'/vo/.lines';old=open(hf).read() if os.path.exists(hf) else ''
+    if old!=h or not os.path.exists(d+'/timing.json'):
+        stub=json.load(open(d+'/story.json')) if os.path.exists(d+'/story.json') else {}
+        stub.update({k:C.DEF[k] for k in ('voice','start','tail')});stub.update(B.get('overrides',{}));stub['lines']=L
+        json.dump(stub,open(d+'/story.json','w'),indent=1,ensure_ascii=False);voice(ep);open(hf,'w').write(h)
+    st=C.compile_story(B,timing(ep),seed if seed is not None else sum(map(ord,ep)))
+    json.dump(st,open(d+'/story.json','w'),indent=1,ensure_ascii=False);print('story',len(st['shots']),'shots');stills(ep)
 def stills(ep):run(UVP+['engine/shot.py',ep,'stills']+[str(t) for t in shot_times(ep)])
 def render(ep,wait=False):
     log=D(ep)+'/render.log';N=int(timing(ep)['end']*30)
@@ -98,6 +110,7 @@ if __name__=='__main__':
     if len(sys.argv)<3:sys.exit(__doc__)
     c,ep=sys.argv[1],sys.argv[2]
     if c=='new':new(ep,sys.argv[sys.argv.index('--from')+1] if '--from' in sys.argv else '_template')
+    elif c=='build':build(ep)
     elif c=='voice':voice(ep)
     elif c=='align':align(ep)
     elif c=='retime':run(['python3','engine/audio.py','retime',ep])

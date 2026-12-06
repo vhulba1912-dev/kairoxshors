@@ -58,9 +58,9 @@ def listen(mp4,cues,png=None):
 
 def ears(ep):
     d=os.path.join(ROOT,'episodes',ep);mp4=f'{d}/{ep}.mp4'
-    cues=[{'t':round(c[0],3),'id':c[1]} for c in json.load(open(d+'/cues.json'))]
+    CU=json.load(open(d+'/cues.json'));cues=[{'t':round(c[0],3),'id':c[1]} for c in CU if len(c)<3 or c[2]]  # slow-attack cues have no onset to find
     R=listen(mp4,cues,d+'/ears.png')
-    x,sr=_read(mp4);R['clicks']=find_clicks(x,sr,skip=[(c['t']-0.02,c['t']+0.6) for c in cues])
+    x,sr=_read(mp4);R['clicks']=find_clicks(x,sr,skip=[(c[0]-0.02,c[0]+0.6) for c in CU])
     R['cutoffs']=[os.path.basename(f) for f in sorted(glob.glob(d+'/vo/*.wav')) if is_cut_off(*_read(f))]
     json.dump(R,open(d+'/ears.json','w'),indent=1);return R
 

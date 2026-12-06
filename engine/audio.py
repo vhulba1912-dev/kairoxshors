@@ -24,13 +24,15 @@ def voice(ep):
     for L in ST['lines']:
         raw=D+'/vo/raw.wav';txt=L.get('say',spoken(L['text']));p=L.get('pitch',P);sp=L.get('speed',1.1)
         trim="silenceremove=start_periods=1:start_threshold=-60dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse"
+        # kokoro lines end where speech falls 40 dB below its peak (+80 ms, 60 ms fade): a -55 dBFS silence trim chopped real
+        # speech tails, and the last token's end_ts includes trailing pause
         if KO:  # kokoro paces natively and reports per-word times: trim exactly around the words and keep those times for captions
             A=[];tok=[];o=0.0
             for x in kp(txt,voice=L.get('voice',V.get('name','am_michael')),speed=sp):
                 a=x.audio.numpy();A.append(a);tok+=[(q.text,q.start_ts+o,q.end_ts+o) for q in x.tokens if q.start_ts is not None];o+=len(a)/24000
             sf.write(raw,np.concatenate(A),24000);sp=1.0
             wd=[(a0,b0) for q,a0,b0 in tok if re.search(r'[A-Za-z0-9]',q)];lead=max(0,wd[0][0]-.03)
-            trim=f"atrim=start={lead:.3f},asetpts=PTS-STARTPTS,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse";cap=spoken(L['text']).split()
+            au=np.concatenate(A);n=240;rr=np.sqrt(np.convolve(au*au,np.ones(n)/n,'same'));end=min(o,np.where(rr>rr.max()*.01)[0][-1]/24000+.08);trim=f"atrim=start={lead:.3f}:end={end:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={end-lead-.06:.3f}:d=0.06";cap=spoken(L['text']).split()
             if len(wd)==len(cap):WS[L['id']]=[[round((a0-lead)/p,3),round((b0-lead)/p,3)] for a0,b0 in wd]
             else:print('word count mismatch',L['id'],len(wd),len(cap))
         else:t.save(raw,txt,voice=L.get('voice',V.get('name','Easton')))

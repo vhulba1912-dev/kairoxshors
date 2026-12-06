@@ -1,0 +1,146 @@
+{
+ "title": "The Egg He Stole Hatched",
+ "boss": "hen",
+ "baby": "chick",
+ "setting": "nest",
+ "arc": [
+  "gold",
+  "night",
+  "day",
+  "gold",
+  "dusk",
+  "night"
+ ],
+ "keys": [
+  "egg",
+  "stole",
+  "hers",
+  "warm",
+  "hundred",
+  "cracked",
+  "chick",
+  "never",
+  "nest",
+  "waited",
+  "like",
+  "mom",
+  "know",
+  "chased",
+  "away",
+  "stopped",
+  "peeped",
+  "froze",
+  "mothers",
+  "held",
+  "trees",
+  "watching",
+  "who",
+  "guess",
+  "forgot",
+  "safe"
+ ],
+ "beats": [
+  {
+   "id": "a",
+   "scene": "hook",
+   "line": "The egg / he stole / was hers.",
+   "say": "The egg, he stole... was hers.",
+   "gap": 0.22,
+   "speed": 1.08,
+   "pill": "HE STOLE IT?!"
+  },
+  {
+   "id": "b",
+   "scene": "carry",
+   "line": "He kept it / safe and warm, / every night, / a hundred days.",
+   "gap": 0.2,
+   "speed": 1.15
+  },
+  {
+   "id": "c",
+   "scene": "hatch",
+   "line": "Then it cracked. / A tiny chick. / It never left / his side.",
+   "gap": 0.22,
+   "speed": 1.15
+  },
+  {
+   "id": "e",
+   "scene": "talk",
+   "line": "He brought it / to her nest, / where she waited.",
+   "gap": 0.25,
+   "speed": 1.2
+  },
+  {
+   "id": "d",
+   "scene": "like",
+   "line": "Hit like / if the chick / deserves its mom.",
+   "gap": 0.5,
+   "speed": 1.18
+  },
+  {
+   "id": "f",
+   "scene": "chase",
+   "line": "She didn't know / it was hers. / She chased them / both away.",
+   "gap": 0.9,
+   "speed": 1.1
+  },
+  {
+   "id": "g",
+   "scene": "turn",
+   "line": "The chick stopped. / Turned around. / And peeped.",
+   "gap": 0.4,
+   "speed": 0.95
+  },
+  {
+   "id": "h",
+   "scene": "freeze",
+   "line": "She froze. / Mothers always know.",
+   "gap": 0.55,
+   "speed": 0.92
+  },
+  {
+   "id": "i",
+   "scene": "reunion",
+   "line": "And this time, / she held on.",
+   "gap": 1.5,
+   "speed": 0.95
+  },
+  {
+   "id": "w",
+   "scene": "watcher",
+   "line": "In the trees, / something was watching.",
+   "gap": 0.3,
+   "speed": 1.0
+  },
+  {
+   "id": "j",
+   "scene": "comment",
+   "line": "Who is it? / Comment your guess.",
+   "say": "Who is it? Comment, your guess.",
+   "gap": 0.3,
+   "speed": 1.0,
+   "guesses": [
+    "THE FOX?",
+    "A WOLF?",
+    "THE OWL?",
+    "PART 3!"
+   ]
+  },
+  {
+   "id": "k",
+   "scene": "loop",
+   "line": "It never forgot...",
+   "gap": 0.12,
+   "speed": 1.0
+  }
+ ],
+ "package": {
+  "title": "The Chicken Boss In Steal An Egg Chased Away Her Own Baby 😭🐣 #roblox #stealanegg",
+  "backups": [
+   "The Chicken Boss In Steal An Egg Didn't Know It Was Hers 🥚😢 #roblox #stealanegg",
+   "The Chicken Boss In Steal An Egg Finally Got Her Baby Back 🐣❤️ #roblox #stealanegg"
+  ],
+  "description": "I stole the Chicken Boss's egg in Steal An Egg and kept it warm for 100 days. 🥚\nWhen it hatched, I brought her baby home... and she chased us away. 😭\n\nPart 2 of the Chicken Boss story (Part 1: The Slowest Boss In Steal An Egg).\nSomething was watching from the trees. 👀 Who is it? Comment your guess. Part 3 reveals it.\n\n#roblox #stealanegg #robloxanimation #robloxstory #shorts",
+  "tags": "steal an egg,steal an egg roblox,roblox,roblox animation,roblox story,roblox sad story,steal an egg chicken,chicken boss,steal an egg boss,roblox chicken,baby chick,sad roblox animation,emotional roblox story,roblox animation story,roblox shorts,steal an egg part 2,kairox"
+ }
+}
