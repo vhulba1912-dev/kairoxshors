@@ -1,4 +1,4 @@
-"""Story ideas: arcs (ideas.md) x bosses (drawn in chars.js) x settings (scenes.ANCHORS), minus what log.md already used.
+"""Story ideas: arcs (ideas.md) x bosses (drawn in chars.js) x settings (compile.SETTINGS), minus what log.md already used.
 python engine/ideas.py  -> 5 candidates, open cliffhangers (series.md) first. The agent writes hooks/titles for them."""
 import os,re,itertools
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,9 +19,10 @@ def candidates(arcs,bosses,settings,used,open_threads,n=5):
     out=[{'thread':th,'arc':'watcher reveal' if 'watch' in th.lower() else pool[0][0],'boss':pool[i][1] if pool else 'hen','setting':pool[i][2] if pool else 'nest'} for i,th in enumerate(open_threads[:n])]
     out+=[{'thread':None,'arc':a,'boss':b,'setting':s} for a,b,s in pool[len(out):][:n-len(out)]]
     return out
+def all_settings():
+    import compile;return list(compile.SETTINGS)
 def drawn_bosses():
     js=open(os.path.join(ROOT,'engine','chars.js')).read();return [b for b in ('hen','duck','owl','swan') if re.search(rf'export function {b}\b',js)]
 if __name__=='__main__':
-    import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import scenes
     a,o,u=read()
-    for i,c in enumerate(candidates(a,drawn_bosses(),list(scenes.ANCHORS),u,o),1):print(i,c)
+    for i,c in enumerate(candidates(a,drawn_bosses(),all_settings(),u,o),1):print(i,c)

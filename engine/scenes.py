@@ -184,7 +184,7 @@ def loop(ctx):
 def react(ctx):
     """one character's close reaction: beat.who K|H|C, beat.mood"""
     who=say(ctx,'who','K');m=say(ctx,'mood','sad');mx,mz=A(ctx,'meet');at=T(ctx,ctx['start'])
-    if who=='H':return {'shots':[boss_close(ctx,at,m)]}
+    if who=='H':s=boss_close(ctx,at,m,-8.0,-7.4);s['chars'][0]['tears']=.4 if m in ('sad','cry') else 0;return {'shots':[s]}
     if who=='C':return {'shots':[baby_close(ctx,at,mx+.1,mz-1.4,m)]}
     return {'shots':[{'at':at,'light':ctx['light'],'blur':7,'world':{'nestEgg0':False},'cam':push([mx+1.6,1.7,mz-2.7],[.2,.25,-5.2],[.1,.15,-4.4],42),
         'chars':[{'id':'K','x':mx+1.6,'z':mz-2.7,'mood':m,'look':-6,'tears':.3 if m in ('sad','cry') else 0}]}]}

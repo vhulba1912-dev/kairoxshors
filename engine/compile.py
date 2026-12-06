@@ -54,8 +54,8 @@ def compile_story(beats,tm,seed=1):
     if st['setting'] not in SETTINGS:sys.exit(f"unknown setting {st['setting']!r}; use one of {', '.join(SETTINGS)}")
     st['world']=beats.get('world',{'nestEgg0':False})  # episode-wide default; film.js resets props to it every frame
     st.update(title=beats.get('title',''),lines=lines,captions={**DEF['captions'],'keys':beats.get('keys',[])},
-              cast={'K':{'draw':'kairox','size':DEF['sizes']['kairox']},'H':{'draw':beats['boss'],'size':DEF['sizes'][beats['boss']]},
-                    'C':{'draw':beats['baby'],'size':DEF['sizes'][beats['baby']]},'E':{'draw':'eggc','size':DEF['sizes']['eggc']}},
+              cast={'K':{'draw':'kairox','size':DEF['sizes']['kairox'],'p':{'baby':beats['baby']}},'H':{'draw':beats['boss'],'size':DEF['sizes'][beats['boss']]},
+                    'C':{'draw':beats['baby'],'size':DEF['sizes'][beats['baby']]},'E':{'draw':'eggc','size':DEF['sizes']['eggc'],'p':{'baby':beats['baby']}}},
               shots=[],sfx=[],fx={'whips':[],'dips':[],'flashes':[]},music={'level':DEF['music_level'],'parts':[]},package=beats.get('package',{}))
     for i,(b,lid) in enumerate(zip(beats['beats'],ids)):
         s,e=tm['lines'][lid][:2];text=lines[i]['text']

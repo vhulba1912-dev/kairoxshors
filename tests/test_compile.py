@@ -40,3 +40,7 @@ def test_settings_flow_to_story():
     b,tm=load()
     for s in ('nest','pond','barn','snow'):assert C.compile_story(dict(b,setting=s),tm,seed=1)['setting']==s
     with pytest.raises(SystemExit,match='unknown setting'):C.compile_story(dict(b,setting='moon'),tm,seed=1)
+
+def test_held_and_hatching_baby_follow_episode_baby():
+    b,tm=load();b=dict(b,boss='owl',baby='owlet');st=C.compile_story(b,tm,seed=1)
+    assert st['cast']['K']['p']['baby']=='owlet' and st['cast']['E']['p']['baby']=='owlet'

@@ -18,7 +18,7 @@ export function noob(g,t,o={}){
  for(const d of[-1,1]){g.save();g.translate(d*78,-20);
   const r=hold?d*.74:mood=='scared'&&!run?-d*2.6:run?-d*a*1.3:mood=='cry'?-d*2.2:d*.14;g.rotate(r);
   box(g,-22,-4,44,100,skin,18);box(g,-25,-8,50,46,shirt,16);oval(g,0,106,27,27,skin,8);curve(g,[-10,112],[0,122],[10,112],5);g.restore();}
- if(hold&&holdChick){g.save();g.translate(0,-118);chick(g,t,{mood:typeof holdChick=='string'?holdChick:'joy',s:.6,noFeet:1});g.restore();}
+ if(hold&&holdChick){g.save();g.translate(0,-118);BABY(o.baby)(g,t,{mood:typeof holdChick=='string'?holdChick:'joy',s:.6,noFeet:1});g.restore();}
  g.save();g.translate(0,mood=='sad'||mood=='guilty'?10:0);g.rotate(mood=='sad'||mood=='guilty'?.07:mood=='determined'?-.04:0);
  box(g,-86,-208,172,164,skin,56);shade(g,()=>g.roundRect(-86,-208,172,164,56));g.beginPath();g.roundRect(-86,-208,172,164,56);g.lineWidth=9;g.stroke();
  if(style=='kairox')kairoxHair(g,t,hair,bounce);else{P(g,[[-96,-150],[-104,-192],[-82,-234],[-58,-222],[-34,-244],[-6,-262],[10,-232],[40,-250],[52,-228],[84,-232],[100,-196],[96,-148],[76,-178],[52,-170],[34,-190],[14,-160],[-8,-188],[-36,-176],[-62,-188],[-78,-168]],hair,9);
@@ -178,6 +178,7 @@ export function chick(g,t,o={}){baby(g,t,o,CHICK);}
 export function duckling(g,t,o={}){baby(g,t,o,DUCKLING);}
 export function owlet(g,t,o={}){baby(g,t,o,OWLET);}
 export function cygnet(g,t,o={}){baby(g,t,o,CYGNET);}
+const BABY=k=>({chick,duckling,owlet,cygnet})[k]||chick;  // the baby Kairox holds / the egg hatches
 
 // ---- egg on a plot (cracks, wobbles, opens)
 export function eggc(g,t,o={}){const {crack=0,wob=0,open=0,glow=0}=o;
@@ -187,8 +188,8 @@ export function eggc(g,t,o={}){const {crack=0,wob=0,open=0,glow=0}=o;
  if(open<=0){shell();g.fillStyle='#fff7e6';g.fill();g.save();shell();g.clip();const G=g.createLinearGradient(-120,0,120,200);G.addColorStop(0,'rgba(255,255,255,.4)');G.addColorStop(.6,'rgba(255,255,255,0)');G.addColorStop(.62,'rgba(120,80,60,.16)');G.addColorStop(1,'rgba(120,80,60,.2)');g.fillStyle=G;g.fillRect(-200,-40,400,300);g.restore();shell();g.lineWidth=10;g.strokeStyle=INK;g.stroke();
   for(const[x,y]of[[40,40],[-50,90],[60,150],[-20,180],[0,10]])oval(g,x,y,10,12,'#e8c99a',0);
   if(crack>0){const Z=[[-120,120],[-80,96],[-56,128],[-24,90],[6,124],[34,92],[62,126],[92,98],[122,124]];const n=Math.max(2,Math.ceil(crack*Z.length));g.beginPath();Z.slice(0,n).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=9;g.strokeStyle=INK;g.stroke();}}
- else{ // chick peeks out of the bottom half, the top half lifts off
-  g.save();g.translate(0,-open*40);chick(g,t,{mood:o.mood||'curious',s:.62,noFeet:1});g.restore();
+ else{ // the baby peeks out of the bottom half, the top half lifts off
+  g.save();g.translate(0,-open*40);BABY(o.baby)(g,t,{mood:o.mood||'curious',s:.62,noFeet:1});g.restore();
   P(g,[[-124,150],[-120,120],[-80,96],[-56,128],[-24,90],[6,124],[34,92],[62,126],[92,98],[122,124],[124,150],[100,226],[-100,226]],'#fff7e6',10);
   g.save();g.translate(30+open*120,40-open*170);g.rotate(open*1.1);P(g,[[-120,80],[-90,0],[0,-40],[90,0],[124,80],[92,58],[62,86],[34,52],[6,84],[-24,50],[-56,88],[-80,56]],'#fff7e6',10);g.restore();}
  g.restore();}

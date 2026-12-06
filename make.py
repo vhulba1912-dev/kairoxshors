@@ -120,10 +120,16 @@ def qa(ep):
         if k!='sfxOffsets_s':print(f'{k:22} {v}')
     print('beat sheet',d+'/qa_sheet.png','loop frames',d+'/loop.png')
     return ok
+def log_built(ep,b):
+    """append ep's row (arc, boss, setting) to log.md once, so ideas skips the combo and posted can mark it"""
+    p=os.path.join(ROOT,'log.md');t=open(p).read()
+    if re.search(rf'^\| {re.escape(ep)} \|',t,re.M):return
+    open(p,'a').write(('' if t.endswith('\n') else '\n')+f"| {ep} | {b.get('arc_name','?')} | {b['boss']} | {b.get('setting','nest')} | built |\n")
 def package(ep):
     d=D(ep);v=d+'/video.mp4'
     if not os.path.exists(v) or subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=height','-of','csv=p=0',v],capture_output=True,text=True).stdout.strip()!='1920':sys.exit('draft video, render final first')
     S=json.load(open(d+'/story.json'));P=S.get('package',{})
+    if os.path.exists(d+'/beats.json'):log_built(ep,json.load(open(d+'/beats.json')))
     if 'coverShot' in S:run(UVP+['engine/shot.py',ep,'cover',str(S['coverShot'].get('t',1.0)),'shot'])
     if 'coverShotB' in S:run(UVP+['engine/shot.py',ep,'cover',str(S['coverShotB'].get('t',1.0)),'shotB'])
     if 'coverShot' not in S and 'cover' in S:run(UVP+['engine/shot.py',ep,'cover',str(T(ep,S['cover']))])

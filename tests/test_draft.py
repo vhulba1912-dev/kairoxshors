@@ -21,3 +21,11 @@ def test_draft_dims():
     subprocess.run(make.UVP+['engine/shot.py','ep02_hatched','video','--draft','--range','0','2'],cwd=make.ROOT,check=True,capture_output=True)
     assert _probe(out)==(540,960,'15/1')
     assert int(float(subprocess.check_output(['ffprobe','-v','error','-count_frames','-select_streams','v:0','-show_entries','stream=nb_read_frames','-of','csv=p=0',out])))==30
+
+def test_log_built_appends_once(tmp_path,monkeypatch):
+    monkeypatch.setattr(make,'ROOT',str(tmp_path))
+    (tmp_path/'log.md').write_text('| ep | arc | boss | setting | status |\n|---|---|---|---|---|\n| ep01 | slow boss | hen | nest | posted |\n')
+    b={'arc_name':'watcher reveal','boss':'owl','setting':'snow'}
+    make.log_built('ep03_owl',b);make.log_built('ep03_owl',b)
+    rows=(tmp_path/'log.md').read_text().splitlines()
+    assert rows[-1]=='| ep03_owl | watcher reveal | owl | snow | built |' and len(rows)==4

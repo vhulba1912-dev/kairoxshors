@@ -1,5 +1,28 @@
 # Kairox Shorts engine
 
+## Daily flow (~30 min hands-on, 2-3 Shorts)
+```
+python make.py ideas                     # 5 candidates: open cliffhangers first, then unused arc x boss x setting
+# write episodes/<ep>/beats.json (copy episodes/ep03_owl/beats.json): boss, baby, setting, arc, 11-12 beats
+python make.py day ep04_a ep05_b         # build -> render -> mix -> qa -> package, each episode in turn (~10 min each, resumable)
+# watch each <ep>.mp4 + qa_sheet.png, upload with package.md, then:
+python make.py posted ep04_a             # logs it so ideas never repeats the combo
+```
+New cloud session: pick the **kairoxshors** environment; its setup script runs `setup.sh` (voice, whisper, earshot, CC0 sounds).
+
+### beats.json
+| key | meaning |
+|---|---|
+| `arc_name` | the story arc from `ideas` (logged to log.md on package) |
+| `boss` / `baby` | hen/chick, duck/duckling, owl/owlet, swan/cygnet |
+| `setting` | nest, pond, barn, snow |
+| `arc[]` | light per beat: day, gold, dusk, night |
+| `keys[]` | caption words drawn yellow |
+| `beats[]` | `{id, scene, line, say?, gap, speed, ...}`; scenes: hook carry hatch talk like chase turn freeze reunion watcher comment loop react sacrifice wide; `like` must land at 33-50% (compile checks) |
+| `package` | title, backups, description, tags (<500 chars); CTR is never guaranteed |
+
+## Hand-built episodes (story.json)
+
 One `story.json` per episode → narrated 1080x1920/30fps Short with captions, music, SFX, cover and upload text.
 
 ```
@@ -13,7 +36,7 @@ python make.py mix ep03_bear            # mix.wav -> <ep>.mp4 at fixed gain (no 
 python make.py qa ep03_bear             # black/frozen, loop PSNR, LUFS/TP, caption safe zone, SFX sync, qa_sheet.png
 python make.py package ep03_bear        # cover.png + package.md (title, backups, description, tags)
 python make.py all ep03_bear            # everything above
-uv run -q --with pytest --with numpy python -m pytest tests -q   # tests
+uv run -q --with pytest --with numpy --with playwright python -m pytest tests -q   # tests
 ```
 Needs `uv`, `ffmpeg`, `npm i` (three.js) at the root. Windows uses local Chrome + D3D11 (`engine/serve.py LAUNCH`); Linux uses SwiftShader.
 Character sheets: `ROOT=. uv run -q --with playwright python engine/csheet.py all|cmp out.png`.
@@ -47,3 +70,4 @@ Character sheets: `ROOT=. uv run -q --with playwright python engine/csheet.py al
 - The Swan who waited every night
 - The hoarding Raccoon
 - Chicken Part 3: the chick's first day
+- Part 4: who stole the Owl Boss's egg?

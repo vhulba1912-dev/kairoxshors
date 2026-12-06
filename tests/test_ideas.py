@@ -15,3 +15,7 @@ def test_parse_files(tmp_path):
     (tmp_path/'log.md').write_text('| ep | arc | boss | setting | status |\n|---|---|---|---|---|\n| ep02_hatched | lost egg | hen | nest | posted |\n')
     a,o,u=ideas.read(str(tmp_path))
     assert a==['lost egg','sacrifice'] and o==['Part 3: who was watching?'] and u=={('lost egg','hen','nest')}
+
+def test_main_offers_every_setting():
+    import compile
+    assert ideas.all_settings()==list(compile.SETTINGS)
