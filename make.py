@@ -45,6 +45,7 @@ def mix(ep):
     g=round(L['target']-I,2);out=D(ep)+f'/{ep}.mp4'
     run(['ffmpeg','-y','-v','error','-i',D(ep)+'/video.mp4','-i',D(ep)+'/mix.wav','-c:v','copy','-af',f"volume={g}dB,alimiter=limit={L['limit']}:level=false",'-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out])
     print('final',out,'gain',g,'dB')
+def ears_ok(r):return bool(r.get('available')) and not r.get('sfx_off') and not r.get('clicks') and not r.get('cutoffs')
 def qa(ep):
     d=D(ep);f=d+f'/{ep}.mp4';R={};S=json.load(open(d+'/story.json'));ok=True
     o=subprocess.run(['ffmpeg','-i',f,'-vf','blackdetect=d=0.05:pix_th=0.08,freezedetect=n=-60dB:d=0.4','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
@@ -73,7 +74,8 @@ def qa(ep):
     ts=shot_times(ep);ts=[min(t,R['duration']-.05) for t in ts]
     sel='+'.join(f'eq(n\\,{min(n-1,round(t*30))})' for t in ts)
     subprocess.run(f'ffmpeg -y -v error -i "{f}" -vf "select=\'{sel}\',scale=270:480,tile=8x{-(-len(ts)//8)}:padding=4" -frames:v 1 -vsync 0 "{d}/qa_sheet.png"',shell=True,check=True)
-    ok=not R['black'] and R['loopPSNR']>18 and -15.6<R['LUFS']<-14.2 and R['truePeak']<-1.4 and not bad and not R['sfxOffSync'] and R['maxWordsPerCaption']<=3
+    sys.path.insert(0,E);import ears as _e;R['ears']={k:v for k,v in _e.ears(ep).items() if k not in ('events','items')}
+    ok=ears_ok(R['ears']) and not R['black'] and R['loopPSNR']>18 and -15.6<R['LUFS']<-14.2 and R['truePeak']<-1.4 and not bad and not R['sfxOffSync'] and R['maxWordsPerCaption']<=3
     R['PASS']=ok;json.dump(R,open(d+'/qa.json','w'),indent=1)
     for k,v in R.items():
         if k!='sfxOffsets_s':print(f'{k:22} {v}')

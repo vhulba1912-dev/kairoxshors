@@ -1,0 +1,1711 @@
+{
+ "items": [
+  {
+   "t": 0.02,
+   "kind": "cue",
+   "id": "crack",
+   "offset_ms": -2.0,
+   "status": "OK",
+   "event_t": 0.018,
+   "event_prominence_db": 7.5,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 0.42,
+   "kind": "cue",
+   "id": "crack",
+   "offset_ms": -1.0,
+   "status": "OK",
+   "event_t": 0.419,
+   "event_prominence_db": 0.0,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 2.09,
+   "kind": "cue",
+   "id": "swish",
+   "offset_ms": null,
+   "status": "no sound",
+   "accent_offset_ms": null
+  },
+  {
+   "t": 5.5,
+   "kind": "cue",
+   "id": "swish",
+   "offset_ms": 171.0,
+   "status": "off",
+   "event_t": 5.671,
+   "event_prominence_db": 8.1,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 5.85,
+   "kind": "cue",
+   "id": "crack",
+   "offset_ms": -4.0,
+   "status": "OK",
+   "event_t": 5.846,
+   "event_prominence_db": 8.7,
+   "event": "spoken word",
+   "accent_offset_ms": null
+  },
+  {
+   "t": 7.11,
+   "kind": "cue",
+   "id": "peep1",
+   "offset_ms": -8.0,
+   "status": "OK",
+   "event_t": 7.102,
+   "event_prominence_db": 11.6,
+   "event": "chat message pop",
+   "accent_offset_ms": -8.0
+  },
+  {
+   "t": 11.37,
+   "kind": "cue",
+   "id": "click",
+   "offset_ms": -1.0,
+   "status": "OK",
+   "event_t": 11.369,
+   "event_prominence_db": 2.7,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 11.45,
+   "kind": "cue",
+   "id": "pop",
+   "offset_ms": 57.0,
+   "status": "near",
+   "event_t": 11.507,
+   "event_prominence_db": 7.2,
+   "event": "chat message pop",
+   "accent_offset_ms": null
+  },
+  {
+   "t": 13.28,
+   "kind": "cue",
+   "id": "heart",
+   "offset_ms": 8.0,
+   "status": "OK",
+   "event_t": 13.288,
+   "event_prominence_db": 16.0,
+   "event": "spoken word",
+   "accent_offset_ms": 8.0
+  },
+  {
+   "t": 13.43,
+   "kind": "cue",
+   "id": "cluck",
+   "offset_ms": 2.0,
+   "status": "OK",
+   "event_t": 13.432,
+   "event_prominence_db": 15.8,
+   "event": "spoken word",
+   "accent_offset_ms": 2.0
+  },
+  {
+   "t": 14.48,
+   "kind": "cue",
+   "id": "swish",
+   "offset_ms": 66.0,
+   "status": "near",
+   "event_t": 14.546,
+   "event_prominence_db": 2.7,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 15.08,
+   "kind": "cue",
+   "id": "cluck",
+   "offset_ms": -35.0,
+   "status": "OK",
+   "event_t": 15.045,
+   "event_prominence_db": 5.9,
+   "event": "spoken word",
+   "accent_offset_ms": 67.0
+  },
+  {
+   "t": 15.96,
+   "kind": "cue",
+   "id": "thud",
+   "offset_ms": -19.0,
+   "status": "OK",
+   "event_t": 15.941,
+   "event_prominence_db": 1.6,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 16.4,
+   "kind": "cue",
+   "id": "sting",
+   "offset_ms": null,
+   "status": "no sound",
+   "accent_offset_ms": null
+  },
+  {
+   "t": 19.1,
+   "kind": "cue",
+   "id": "peep",
+   "offset_ms": 0.0,
+   "status": "OK",
+   "event_t": 19.1,
+   "event_prominence_db": 13.5,
+   "event": "short vocal sound",
+   "accent_offset_ms": 0.0
+  },
+  {
+   "t": 19.92,
+   "kind": "cue",
+   "id": "heart",
+   "offset_ms": 9.0,
+   "status": "OK",
+   "event_t": 19.929,
+   "event_prominence_db": 15.4,
+   "event": "glockenspiel note",
+   "accent_offset_ms": 9.0
+  },
+  {
+   "t": 22.5,
+   "kind": "cue",
+   "id": "swish",
+   "offset_ms": 167.0,
+   "status": "off",
+   "event_t": 22.667,
+   "event_prominence_db": 12.1,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 22.85,
+   "kind": "cue",
+   "id": "whoosh",
+   "offset_ms": 5.0,
+   "status": "OK",
+   "event_t": 22.855,
+   "event_prominence_db": 4.6,
+   "event": "notification ding",
+   "accent_offset_ms": null
+  },
+  {
+   "t": 23.75,
+   "kind": "cue",
+   "id": "thud",
+   "offset_ms": 50.0,
+   "status": "near",
+   "event_t": 23.8,
+   "event_prominence_db": 1.4,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 23.8,
+   "kind": "cue",
+   "id": "sparkle",
+   "offset_ms": 0.0,
+   "status": "OK",
+   "event_t": 23.8,
+   "event_prominence_db": 1.4,
+   "accent_offset_ms": null
+  },
+  {
+   "t": 26.74,
+   "kind": "cue",
+   "id": "sting",
+   "offset_ms": 27.0,
+   "status": "OK",
+   "event_t": 26.767,
+   "event_prominence_db": 15.5,
+   "event": "spoken word",
+   "accent_offset_ms": 27.0
+  },
+  {
+   "t": 31.51,
+   "kind": "cue",
+   "id": "swish",
+   "offset_ms": null,
+   "status": "no sound",
+   "accent_offset_ms": null
+  }
+ ],
+ "stats": {
+  "n": 22,
+  "hit_within_40ms": 0.636,
+  "hit_within_100ms": 0.773,
+  "median_abs_offset_ms": 8.0,
+  "answered_by_swell": 0,
+  "answered_by_level_peak": 0,
+  "no_sound": [
+   2.09,
+   5.5,
+   16.4,
+   22.5,
+   31.51
+  ],
+  "tolerance_ms": 40.0,
+  "chance_within_40ms": 0.388,
+  "chance_within_100ms": 0.748,
+  "accent_min_db": 10.1,
+  "accent_within_40ms": 0.273,
+  "accent_chance_within_40ms": 0.082,
+  "accent_within_100ms": 0.318,
+  "accent_chance_within_100ms": 0.181
+ },
+ "summary": "ep02_hatched.mp4: 0:00.00-0:32.15 (32.1 s). Loudness -12.0 LUFS integrated, true peak -1.6 dBTP, LRA 2.5 LU; loudest 0:15.00-0:18.00 (-10.7 LUFS short-term). No steady beat grid (pulse clarity 0.05 < 0.15). 3 section(s): 0:00.00-0:17.25 inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration; 0:17.25-0:19.95 playful children's piano music?, vocal chop | voice: voice-over narration; 0:19.95-0:32.15 inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration. 167 events (5.2/s); 20 tagged (13 voice, 3 note, 3 ui, 1 step; tags are hints). Strongest accents over a running bed: 0:23.38 +38 dB, 0:26.86 +19 dB (spoken word), 0:27.42 +19 dB. Sync to 37 cuts: 22% have an onset within 1 frame (chance 33%), 62% within 100 ms, median |offset| 67 ms; 3% land on a strong accent (>= 10 dB over the bed) within 1 frame (chance 7%); 2 only by a level peak (soft whoosh / swell?); 12 without a hit: 0:01.20, 0:02.10, 0:05.50, 0:08.63, 0:09.90, 0:10.90. Sync to 22 cues: 64% have an onset within 40 ms (chance 39%), 77% within 100 ms, median |offset| 8 ms; 27% land on a strong accent (>= 10 dB over the bed) within 40 ms (chance 8%); 5 without a hit: 0:02.09, 0:05.50, 0:16.40, 0:22.50, 0:31.51.",
+ "loudness": {
+  "integrated_lufs": -12.0,
+  "true_peak_dbtp": -1.6,
+  "digital_silence": false,
+  "max_momentary": {
+   "t": 23.0,
+   "lufs": -8.3
+  },
+  "momentary": {
+   "t0": 0.2,
+   "dt": 0.1,
+   "lufs": [
+    -10.4,
+    -9.9,
+    -9.7,
+    -8.7,
+    -9.8,
+    -9.2,
+    -8.9,
+    -10.8,
+    -11.5,
+    -13.5,
+    -13.1,
+    -11.9,
+    -10.4,
+    -9.7,
+    -11.0,
+    -11.6,
+    -13.1,
+    -14.4,
+    -14.1,
+    -14.2,
+    -13.7,
+    -12.1,
+    -11.9,
+    -11.7,
+    -10.4,
+    -10.4,
+    -10.6,
+    -10.9,
+    -12.7,
+    -13.0,
+    -11.8,
+    -11.9,
+    -12.3,
+    -14.1,
+    -16.5,
+    -13.2,
+    -12.8,
+    -12.1,
+    -11.0,
+    -11.5,
+    -11.8,
+    -12.3,
+    -14.3,
+    -14.4,
+    -13.8,
+    -13.7,
+    -13.5,
+    -14.1,
+    -14.6,
+    -14.7,
+    -14.8,
+    -16.4,
+    -15.9,
+    -14.4,
+    -13.2,
+    -12.8,
+    -10.2,
+    -9.8,
+    -10.4,
+    -10.6,
+    -13.2,
+    -13.8,
+    -11.4,
+    -10.2,
+    -10.2,
+    -9.4,
+    -10.0,
+    -11.1,
+    -10.0,
+    -11.8,
+    -11.8,
+    -10.4,
+    -11.1,
+    -10.0,
+    -9.9,
+    -10.6,
+    -11.5,
+    -11.2,
+    -11.5,
+    -11.3,
+    -11.4,
+    -13.5,
+    -15.4,
+    -18.0,
+    -18.1,
+    -16.8,
+    -13.0,
+    -11.0,
+    -10.5,
+    -10.3,
+    -11.4,
+    -12.0,
+    -11.4,
+    -11.3,
+    -11.9,
+    -13.5,
+    -16.1,
+    -16.2,
+    -12.1,
+    -11.9,
+    -11.3,
+    -11.1,
+    -13.8,
+    -14.1,
+    -15.3,
+    -18.3,
+    -18.8,
+    -14.7,
+    -13.2,
+    -11.1,
+    -10.5,
+    -11.3,
+    -11.9,
+    -11.2,
+    -10.4,
+    -10.6,
+    -10.4,
+    -11.6,
+    -11.5,
+    -10.9,
+    -11.0,
+    -11.6,
+    -12.3,
+    -11.9,
+    -12.6,
+    -13.4,
+    -16.1,
+    -21.8,
+    -22.1,
+    -20.5,
+    -17.7,
+    -14.0,
+    -10.9,
+    -10.0,
+    -9.2,
+    -8.5,
+    -9.3,
+    -9.6,
+    -10.1,
+    -10.9,
+    -10.5,
+    -10.9,
+    -11.1,
+    -12.4,
+    -14.3,
+    -14.2,
+    -13.1,
+    -12.2,
+    -10.7,
+    -9.1,
+    -8.5,
+    -8.9,
+    -9.1,
+    -10.4,
+    -10.8,
+    -10.8,
+    -11.3,
+    -10.5,
+    -10.9,
+    -11.3,
+    -12.4,
+    -13.9,
+    -13.0,
+    -11.0,
+    -9.9,
+    -9.6,
+    -10.1,
+    -10.7,
+    -11.3,
+    -11.8,
+    -12.3,
+    -10.4,
+    -10.3,
+    -9.8,
+    -9.6,
+    -11.3,
+    -12.0,
+    -13.7,
+    -16.2,
+    -15.6,
+    -13.9,
+    -12.7,
+    -12.1,
+    -11.8,
+    -11.9,
+    -12.8,
+    -11.5,
+    -12.7,
+    -11.4,
+    -11.3,
+    -13.2,
+    -13.8,
+    -20.5,
+    -22.6,
+    -22.7,
+    -22.3,
+    -17.0,
+    -12.7,
+    -12.0,
+    -11.0,
+    -9.5,
+    -9.7,
+    -10.0,
+    -10.6,
+    -14.0,
+    -17.2,
+    -14.1,
+    -12.2,
+    -11.1,
+    -10.9,
+    -10.9,
+    -11.9,
+    -12.5,
+    -13.3,
+    -14.1,
+    -14.4,
+    -15.4,
+    -16.1,
+    -20.1,
+    -21.2,
+    -21.1,
+    -20.7,
+    -19.5,
+    -15.0,
+    -11.8,
+    -9.2,
+    -8.7,
+    -8.3,
+    -8.3,
+    -9.3,
+    -8.8,
+    -9.2,
+    -9.9,
+    -9.7,
+    -10.2,
+    -10.0,
+    -10.5,
+    -12.0,
+    -13.8,
+    -17.0,
+    -17.4,
+    -16.5,
+    -16.3,
+    -15.3,
+    -15.1,
+    -16.0,
+    -16.3,
+    -17.1,
+    -17.8,
+    -17.4,
+    -17.3,
+    -18.2,
+    -19.8,
+    -21.9,
+    -23.6,
+    -23.3,
+    -18.0,
+    -14.4,
+    -13.7,
+    -12.9,
+    -12.1,
+    -13.0,
+    -13.4,
+    -14.5,
+    -17.8,
+    -14.1,
+    -12.4,
+    -11.0,
+    -10.2,
+    -11.0,
+    -11.1,
+    -10.5,
+    -10.7,
+    -10.5,
+    -11.1,
+    -12.8,
+    -13.6,
+    -15.6,
+    -16.0,
+    -14.7,
+    -13.5,
+    -10.9,
+    -10.2,
+    -9.9,
+    -10.4,
+    -12.7,
+    -13.1,
+    -13.1,
+    -12.0,
+    -11.9,
+    -12.7,
+    -13.8,
+    -14.4,
+    -14.6,
+    -13.8,
+    -15.0,
+    -16.6,
+    -17.3,
+    -19.0,
+    -12.9,
+    -12.4,
+    -10.5,
+    -9.5,
+    -10.4,
+    -10.5,
+    -11.9,
+    -14.0,
+    -12.7,
+    -12.5,
+    -13.1,
+    -13.2,
+    -17.6,
+    -18.2,
+    -16.7,
+    -15.4,
+    -14.4,
+    -14.3,
+    -14.6
+   ]
+  },
+  "max_short_term": {
+   "start": 15.0,
+   "end": 18.0,
+   "lufs": -10.7
+  },
+  "short_term": {
+   "t0": 1.5,
+   "dt": 0.5,
+   "lufs": [
+    -11.1,
+    -11.4,
+    -12.2,
+    -12.2,
+    -12.5,
+    -12.9,
+    -12.8,
+    -12.9,
+    -12.1,
+    -11.8,
+    -11.5,
+    -11.2,
+    -11.6,
+    -11.3,
+    -12.1,
+    -12.1,
+    -12.9,
+    -12.7,
+    -12.2,
+    -12.3,
+    -12.3,
+    -12.8,
+    -11.4,
+    -11.5,
+    -11.8,
+    -11.3,
+    -10.9,
+    -10.7,
+    -10.9,
+    -10.8,
+    -10.7,
+    -11.4,
+    -11.5,
+    -11.7,
+    -12.8,
+    -12.4,
+    -12.8,
+    -12.5,
+    -12.9,
+    -13.4,
+    -12.1,
+    -12.0,
+    -11.4,
+    -12.0,
+    -12.0,
+    -12.0,
+    -13.3,
+    -14.4,
+    -15.2,
+    -13.9,
+    -13.5,
+    -12.7,
+    -12.2,
+    -12.2,
+    -12.5,
+    -12.7,
+    -12.6,
+    -12.9,
+    -13.2
+   ]
+  },
+  "lra_lu": 2.5,
+  "silences": [],
+  "clipping": {
+   "samples": 0,
+   "runs": 0,
+   "times": []
+  }
+ },
+ "events": [
+  {
+   "t": 0.018,
+   "label": null,
+   "prominence_db": 7.5,
+   "shape": "hit"
+  },
+  {
+   "t": 0.117,
+   "label": "spoken word",
+   "prominence_db": 8.0,
+   "shape": "hit"
+  },
+  {
+   "t": 0.159,
+   "label": null,
+   "prominence_db": 7.9,
+   "shape": "hit"
+  },
+  {
+   "t": 0.302,
+   "label": null,
+   "prominence_db": 8.0,
+   "shape": "hit"
+  },
+  {
+   "t": 0.419,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 0.483,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 0.624,
+   "label": null,
+   "prominence_db": 6.5,
+   "shape": "hit"
+  },
+  {
+   "t": 0.777,
+   "label": null,
+   "prominence_db": 5.9,
+   "shape": "hit"
+  },
+  {
+   "t": 0.984,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 1.308,
+   "label": null,
+   "prominence_db": 9.8,
+   "shape": "hit"
+  },
+  {
+   "t": 1.386,
+   "label": null,
+   "prominence_db": 12.4,
+   "shape": "hit"
+  },
+  {
+   "t": 1.837,
+   "label": null,
+   "prominence_db": 4.5,
+   "shape": "hit"
+  },
+  {
+   "t": 2.29,
+   "label": null,
+   "prominence_db": 3.5,
+   "shape": "hit"
+  },
+  {
+   "t": 2.346,
+   "label": null,
+   "prominence_db": 9.3,
+   "shape": "hit"
+  },
+  {
+   "t": 2.401,
+   "label": null,
+   "prominence_db": 8.5,
+   "shape": "hit"
+  },
+  {
+   "t": 2.559,
+   "label": null,
+   "prominence_db": 6.0,
+   "shape": "hit"
+  },
+  {
+   "t": 2.68,
+   "label": null,
+   "prominence_db": 9.5,
+   "shape": "hit"
+  },
+  {
+   "t": 2.812,
+   "label": null,
+   "prominence_db": 6.0,
+   "shape": "hit"
+  },
+  {
+   "t": 2.865,
+   "label": null,
+   "prominence_db": 0.2,
+   "shape": "hit"
+  },
+  {
+   "t": 3.074,
+   "label": null,
+   "prominence_db": 1.0,
+   "shape": "hit"
+  },
+  {
+   "t": 3.25,
+   "label": null,
+   "prominence_db": 6.6,
+   "shape": "hit"
+  },
+  {
+   "t": 3.509,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 3.794,
+   "label": "glockenspiel note",
+   "prominence_db": 11.5,
+   "shape": "hit"
+  },
+  {
+   "t": 3.994,
+   "label": "plucked string note",
+   "prominence_db": 5.0,
+   "shape": "hit"
+  },
+  {
+   "t": 4.13,
+   "label": null,
+   "prominence_db": 5.6,
+   "shape": "hit"
+  },
+  {
+   "t": 4.248,
+   "label": null,
+   "prominence_db": 2.7,
+   "shape": "hit"
+  },
+  {
+   "t": 4.36,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 4.451,
+   "label": null,
+   "prominence_db": 0.6,
+   "shape": "hit"
+  },
+  {
+   "t": 4.598,
+   "label": "spoken word",
+   "prominence_db": 10.9,
+   "shape": "hit"
+  },
+  {
+   "t": 4.731,
+   "label": null,
+   "prominence_db": 2.1,
+   "shape": "hit"
+  },
+  {
+   "t": 4.964,
+   "label": null,
+   "prominence_db": 6.5,
+   "shape": "hit"
+  },
+  {
+   "t": 5.671,
+   "label": null,
+   "prominence_db": 8.1,
+   "shape": "hit"
+  },
+  {
+   "t": 5.746,
+   "label": null,
+   "prominence_db": 5.1,
+   "shape": "hit"
+  },
+  {
+   "t": 5.846,
+   "label": "spoken word",
+   "prominence_db": 8.7,
+   "shape": "hit"
+  },
+  {
+   "t": 5.915,
+   "label": "short vocal sound",
+   "prominence_db": 7.6,
+   "shape": "hit"
+  },
+  {
+   "t": 6.225,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 6.342,
+   "label": null,
+   "prominence_db": 5.5,
+   "shape": "hit"
+  },
+  {
+   "t": 6.432,
+   "label": null,
+   "prominence_db": 12.8,
+   "shape": "hit"
+  },
+  {
+   "t": 6.56,
+   "label": null,
+   "prominence_db": 10.7,
+   "shape": "swell"
+  },
+  {
+   "t": 6.704,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 6.83,
+   "label": null,
+   "prominence_db": 5.7,
+   "shape": "hit"
+  },
+  {
+   "t": 7.102,
+   "label": "chat message pop",
+   "prominence_db": 11.6,
+   "shape": "hit"
+  },
+  {
+   "t": 7.332,
+   "label": null,
+   "prominence_db": 10.1,
+   "shape": "hit"
+  },
+  {
+   "t": 7.462,
+   "label": null,
+   "prominence_db": 8.3,
+   "shape": "hit"
+  },
+  {
+   "t": 7.567,
+   "label": null,
+   "prominence_db": 3.1,
+   "shape": "hit"
+  },
+  {
+   "t": 7.777,
+   "label": null,
+   "prominence_db": 3.3,
+   "shape": "hit"
+  },
+  {
+   "t": 7.849,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 7.983,
+   "label": null,
+   "prominence_db": 7.1,
+   "shape": "hit"
+  },
+  {
+   "t": 8.028,
+   "label": null,
+   "prominence_db": 6.8,
+   "shape": "hit"
+  },
+  {
+   "t": 8.191,
+   "label": null,
+   "prominence_db": 4.0,
+   "shape": "hit"
+  },
+  {
+   "t": 8.393,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 8.463,
+   "label": null,
+   "prominence_db": 1.3,
+   "shape": "hit"
+  },
+  {
+   "t": 8.819,
+   "label": null,
+   "prominence_db": 6.3,
+   "shape": "hit"
+  },
+  {
+   "t": 8.956,
+   "label": null,
+   "prominence_db": 11.9,
+   "shape": "hit"
+  },
+  {
+   "t": 9.084,
+   "label": null,
+   "prominence_db": 6.1,
+   "shape": "hit"
+  },
+  {
+   "t": 9.194,
+   "label": null,
+   "prominence_db": 2.2,
+   "shape": "hit"
+  },
+  {
+   "t": 9.459,
+   "label": null,
+   "prominence_db": 5.3,
+   "shape": "hit"
+  },
+  {
+   "t": 9.635,
+   "label": null,
+   "prominence_db": 3.6,
+   "shape": "hit"
+  },
+  {
+   "t": 9.768,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 10.01,
+   "label": null,
+   "prominence_db": 10.1,
+   "shape": "hit"
+  },
+  {
+   "t": 10.109,
+   "label": null,
+   "prominence_db": 13.7,
+   "shape": "hit"
+  },
+  {
+   "t": 10.377,
+   "label": null,
+   "prominence_db": 6.0,
+   "shape": "hit"
+  },
+  {
+   "t": 10.683,
+   "label": null,
+   "prominence_db": 0.2,
+   "shape": "hit"
+  },
+  {
+   "t": 11.067,
+   "label": null,
+   "prominence_db": 13.7,
+   "shape": "hit"
+  },
+  {
+   "t": 11.194,
+   "label": null,
+   "prominence_db": 11.0,
+   "shape": "hit"
+  },
+  {
+   "t": 11.369,
+   "label": null,
+   "prominence_db": 2.7,
+   "shape": "hit"
+  },
+  {
+   "t": 11.507,
+   "label": "chat message pop",
+   "prominence_db": 7.2,
+   "shape": "hit"
+  },
+  {
+   "t": 11.616,
+   "label": null,
+   "prominence_db": 13.8,
+   "shape": "hit"
+  },
+  {
+   "t": 11.705,
+   "label": null,
+   "prominence_db": 9.3,
+   "shape": "hit"
+  },
+  {
+   "t": 11.947,
+   "label": null,
+   "prominence_db": 7.8,
+   "shape": "hit"
+  },
+  {
+   "t": 12.13,
+   "label": null,
+   "prominence_db": 12.1,
+   "shape": "swell"
+  },
+  {
+   "t": 12.291,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 12.443,
+   "label": null,
+   "prominence_db": 5.5,
+   "shape": "hit"
+  },
+  {
+   "t": 12.564,
+   "label": null,
+   "prominence_db": 5.8,
+   "shape": "hit"
+  },
+  {
+   "t": 12.969,
+   "label": null,
+   "prominence_db": 0.7,
+   "shape": "hit"
+  },
+  {
+   "t": 13.142,
+   "label": null,
+   "prominence_db": 10.0,
+   "shape": "hit"
+  },
+  {
+   "t": 13.288,
+   "label": "spoken word",
+   "prominence_db": 16.0,
+   "shape": "hit"
+  },
+  {
+   "t": 13.432,
+   "label": "spoken word",
+   "prominence_db": 15.8,
+   "shape": "hit"
+  },
+  {
+   "t": 13.499,
+   "label": null,
+   "prominence_db": 14.3,
+   "shape": "hit"
+  },
+  {
+   "t": 13.651,
+   "label": null,
+   "prominence_db": 3.2,
+   "shape": "hit"
+  },
+  {
+   "t": 13.774,
+   "label": null,
+   "prominence_db": 4.3,
+   "shape": "hit"
+  },
+  {
+   "t": 14.085,
+   "label": null,
+   "prominence_db": 4.0,
+   "shape": "hit"
+  },
+  {
+   "t": 14.226,
+   "label": null,
+   "prominence_db": 8.6,
+   "shape": "hit"
+  },
+  {
+   "t": 14.546,
+   "label": null,
+   "prominence_db": 2.7,
+   "shape": "hit"
+  },
+  {
+   "t": 14.827,
+   "label": null,
+   "prominence_db": 4.5,
+   "shape": "hit"
+  },
+  {
+   "t": 14.972,
+   "label": null,
+   "prominence_db": 11.2,
+   "shape": "hit"
+  },
+  {
+   "t": 15.045,
+   "label": "spoken word",
+   "prominence_db": 5.9,
+   "shape": "hit"
+  },
+  {
+   "t": 15.147,
+   "label": "spoken word",
+   "prominence_db": 10.7,
+   "shape": "hit"
+  },
+  {
+   "t": 15.337,
+   "label": null,
+   "prominence_db": 3.6,
+   "shape": "hit"
+  },
+  {
+   "t": 15.478,
+   "label": null,
+   "prominence_db": 1.9,
+   "shape": "hit"
+  },
+  {
+   "t": 15.674,
+   "label": null,
+   "prominence_db": 4.3,
+   "shape": "hit"
+  },
+  {
+   "t": 15.834,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 15.941,
+   "label": null,
+   "prominence_db": 1.6,
+   "shape": "hit"
+  },
+  {
+   "t": 16.07,
+   "label": null,
+   "prominence_db": 5.4,
+   "shape": "hit"
+  },
+  {
+   "t": 16.206,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 16.914,
+   "label": null,
+   "prominence_db": 1.8,
+   "shape": "hit"
+  },
+  {
+   "t": 17.292,
+   "label": null,
+   "prominence_db": 4.7,
+   "shape": "hit"
+  },
+  {
+   "t": 17.395,
+   "label": null,
+   "prominence_db": 8.6,
+   "shape": "hit"
+  },
+  {
+   "t": 17.609,
+   "label": null,
+   "prominence_db": 4.4,
+   "shape": "hit"
+  },
+  {
+   "t": 17.752,
+   "label": null,
+   "prominence_db": 7.3,
+   "shape": "hit"
+  },
+  {
+   "t": 17.897,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 18.045,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 18.198,
+   "label": "spoken word",
+   "prominence_db": 12.3,
+   "shape": "hit"
+  },
+  {
+   "t": 18.254,
+   "label": null,
+   "prominence_db": 12.0,
+   "shape": "hit"
+  },
+  {
+   "t": 18.416,
+   "label": null,
+   "prominence_db": 5.0,
+   "shape": "hit"
+  },
+  {
+   "t": 18.603,
+   "label": null,
+   "prominence_db": 3.8,
+   "shape": "hit"
+  },
+  {
+   "t": 18.918,
+   "label": null,
+   "prominence_db": 9.6,
+   "shape": "hit"
+  },
+  {
+   "t": 19.1,
+   "label": "short vocal sound",
+   "prominence_db": 13.5,
+   "shape": "hit"
+  },
+  {
+   "t": 19.507,
+   "label": null,
+   "prominence_db": 6.6,
+   "shape": "hit"
+  },
+  {
+   "t": 19.549,
+   "label": null,
+   "prominence_db": 7.6,
+   "shape": "hit"
+  },
+  {
+   "t": 19.653,
+   "label": null,
+   "prominence_db": 7.8,
+   "shape": "hit"
+  },
+  {
+   "t": 19.929,
+   "label": "glockenspiel note",
+   "prominence_db": 15.4,
+   "shape": "hit"
+  },
+  {
+   "t": 20.093,
+   "label": null,
+   "prominence_db": 6.2,
+   "shape": "hit"
+  },
+  {
+   "t": 20.128,
+   "label": null,
+   "prominence_db": 2.5,
+   "shape": "hit"
+  },
+  {
+   "t": 20.293,
+   "label": null,
+   "prominence_db": 7.3,
+   "shape": "hit"
+  },
+  {
+   "t": 20.638,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 20.888,
+   "label": null,
+   "prominence_db": 16.6,
+   "shape": "hit"
+  },
+  {
+   "t": 21.002,
+   "label": null,
+   "prominence_db": 12.0,
+   "shape": "hit"
+  },
+  {
+   "t": 21.13,
+   "label": null,
+   "prominence_db": 5.2,
+   "shape": "hit"
+  },
+  {
+   "t": 21.282,
+   "label": null,
+   "prominence_db": 4.5,
+   "shape": "hit"
+  },
+  {
+   "t": 21.526,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 21.597,
+   "label": null,
+   "prominence_db": 1.6,
+   "shape": "hit"
+  },
+  {
+   "t": 21.727,
+   "label": null,
+   "prominence_db": 3.7,
+   "shape": "hit"
+  },
+  {
+   "t": 22.667,
+   "label": null,
+   "prominence_db": 12.1,
+   "shape": "hit"
+  },
+  {
+   "t": 22.855,
+   "label": "notification ding",
+   "prominence_db": 4.6,
+   "shape": "hit"
+  },
+  {
+   "t": 23.011,
+   "label": null,
+   "prominence_db": 2.6,
+   "shape": "hit"
+  },
+  {
+   "t": 23.206,
+   "label": null,
+   "prominence_db": 0.8,
+   "shape": "hit"
+  },
+  {
+   "t": 23.38,
+   "label": null,
+   "prominence_db": 37.6,
+   "shape": "swell"
+  },
+  {
+   "t": 23.463,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 23.8,
+   "label": null,
+   "prominence_db": 1.4,
+   "shape": "hit"
+  },
+  {
+   "t": 24.059,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 24.36,
+   "label": null,
+   "prominence_db": 6.1,
+   "shape": "hit"
+  },
+  {
+   "t": 24.66,
+   "label": null,
+   "prominence_db": 5.8,
+   "shape": "hit"
+  },
+  {
+   "t": 24.997,
+   "label": null,
+   "prominence_db": 3.1,
+   "shape": "hit"
+  },
+  {
+   "t": 25.112,
+   "label": null,
+   "prominence_db": 3.8,
+   "shape": "hit"
+  },
+  {
+   "t": 25.26,
+   "label": null,
+   "prominence_db": 1.5,
+   "shape": "hit"
+  },
+  {
+   "t": 25.859,
+   "label": null,
+   "prominence_db": 6.0,
+   "shape": "hit"
+  },
+  {
+   "t": 25.96,
+   "label": "footsteps on grass",
+   "prominence_db": 13.3,
+   "shape": "hit"
+  },
+  {
+   "t": 26.058,
+   "label": null,
+   "prominence_db": 11.3,
+   "shape": "hit"
+  },
+  {
+   "t": 26.169,
+   "label": null,
+   "prominence_db": 3.3,
+   "shape": "hit"
+  },
+  {
+   "t": 26.32,
+   "label": null,
+   "prominence_db": 16.5,
+   "shape": "swell"
+  },
+  {
+   "t": 26.767,
+   "label": "spoken word",
+   "prominence_db": 15.5,
+   "shape": "hit"
+  },
+  {
+   "t": 26.863,
+   "label": "spoken word",
+   "prominence_db": 19.1,
+   "shape": "hit"
+  },
+  {
+   "t": 27.047,
+   "label": null,
+   "prominence_db": 3.7,
+   "shape": "hit"
+  },
+  {
+   "t": 27.242,
+   "label": null,
+   "prominence_db": 0.7,
+   "shape": "hit"
+  },
+  {
+   "t": 27.42,
+   "label": null,
+   "prominence_db": 18.9,
+   "shape": "swell"
+  },
+  {
+   "t": 27.612,
+   "label": null,
+   "prominence_db": 2.8,
+   "shape": "hit"
+  },
+  {
+   "t": 27.73,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 28.263,
+   "label": null,
+   "prominence_db": 9.7,
+   "shape": "hit"
+  },
+  {
+   "t": 28.418,
+   "label": null,
+   "prominence_db": 6.9,
+   "shape": "hit"
+  },
+  {
+   "t": 28.515,
+   "label": null,
+   "prominence_db": 2.8,
+   "shape": "hit"
+  },
+  {
+   "t": 28.892,
+   "label": null,
+   "prominence_db": 8.4,
+   "shape": "hit"
+  },
+  {
+   "t": 29.165,
+   "label": null,
+   "prominence_db": 1.8,
+   "shape": "hit"
+  },
+  {
+   "t": 29.306,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 29.443,
+   "label": null,
+   "prominence_db": 8.2,
+   "shape": "hit"
+  },
+  {
+   "t": 29.663,
+   "label": null,
+   "prominence_db": 7.2,
+   "shape": "hit"
+  },
+  {
+   "t": 29.89,
+   "label": null,
+   "prominence_db": 0.2,
+   "shape": "hit"
+  },
+  {
+   "t": 30.194,
+   "label": null,
+   "prominence_db": 16.2,
+   "shape": "hit"
+  },
+  {
+   "t": 30.363,
+   "label": null,
+   "prominence_db": 10.8,
+   "shape": "hit"
+  },
+  {
+   "t": 30.448,
+   "label": null,
+   "prominence_db": 6.5,
+   "shape": "hit"
+  },
+  {
+   "t": 30.583,
+   "label": null,
+   "prominence_db": 2.0,
+   "shape": "hit"
+  },
+  {
+   "t": 30.714,
+   "label": "short vocal sound",
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 30.881,
+   "label": null,
+   "prominence_db": 2.2,
+   "shape": "hit"
+  },
+  {
+   "t": 31.017,
+   "label": null,
+   "prominence_db": 9.5,
+   "shape": "hit"
+  },
+  {
+   "t": 31.308,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  },
+  {
+   "t": 31.955,
+   "label": null,
+   "prominence_db": 0.1,
+   "shape": "hit"
+  },
+  {
+   "t": 32.133,
+   "label": null,
+   "prominence_db": 0.0,
+   "shape": "hit"
+  }
+ ],
+ "available": true,
+ "sheet": "/home/user/KairoxShorts/episodes/ep02_hatched/ears.png",
+ "sfx_off": [
+  [
+   2.09,
+   "swish"
+  ],
+  [
+   5.5,
+   "swish"
+  ],
+  [
+   16.4,
+   "sting"
+  ],
+  [
+   22.5,
+   "swish"
+  ],
+  [
+   31.51,
+   "swish"
+  ]
+ ],
+ "clicks": [
+  0.018,
+  0.09,
+  0.304,
+  0.421,
+  0.484,
+  1.379,
+  5.626,
+  5.702,
+  5.846,
+  5.925,
+  11.369
+ ],
+ "cutoffs": [
+  "a.wav",
+  "b.wav",
+  "g.wav",
+  "i.wav",
+  "j.wav",
+  "k.wav"
+ ]
+}
