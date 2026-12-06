@@ -74,8 +74,13 @@ def qa(ep):
     ts=shot_times(ep);ts=[min(t,R['duration']-.05) for t in ts]
     sel='+'.join(f'eq(n\\,{min(n-1,round(t*30))})' for t in ts)
     subprocess.run(f'ffmpeg -y -v error -i "{f}" -vf "select=\'{sel}\',scale=270:480,tile=8x{-(-len(ts)//8)}:padding=4" -frames:v 1 -vsync 0 "{d}/qa_sheet.png"',shell=True,check=True)
-    sys.path.insert(0,E);import ears as _e;R['ears']={k:v for k,v in _e.ears(ep).items() if k not in ('events','items')}
-    ok=ears_ok(R['ears']) and not R['black'] and R['loopPSNR']>18 and -15.6<R['LUFS']<-14.2 and R['truePeak']<-1.4 and not bad and not R['sfxOffSync'] and R['maxWordsPerCaption']<=3
+    sys.path.insert(0,E);import checks as _c
+    run(UVP+['engine/shot.py',ep,'layout','6']);LY=json.load(open(d+'/layout.json'));TM=timing(ep);cuts=[T(ep,s['at']) for s in S['shots']]
+    R['faceUnderCaption']=_c.face_overlap(LY);R['captionLinger']=_c.caption_linger(LY,TM['lines'],cuts);R['headCrop']=_c.head_crop(LY)
+    R['likeAt']=_c.like_position(S,lambda x:T(ep,x),R['duration'])
+    lay=not R['faceUnderCaption'] and not R['captionLinger'] and not R['headCrop'] and R['likeAt'] is not None and .33<=R['likeAt']<=.5 and 30<=R['duration']<=33
+    import ears as _e;R['ears']={k:v for k,v in _e.ears(ep).items() if k not in ('events','items')}
+    ok=lay and ears_ok(R['ears']) and not R['black'] and R['loopPSNR']>18 and -15.6<R['LUFS']<-14.2 and R['truePeak']<-1.4 and not bad and not R['sfxOffSync'] and R['maxWordsPerCaption']<=3
     R['PASS']=ok;json.dump(R,open(d+'/qa.json','w'),indent=1)
     for k,v in R.items():
         if k!='sfxOffsets_s':print(f'{k:22} {v}')

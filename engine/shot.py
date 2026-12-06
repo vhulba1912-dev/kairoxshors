@@ -26,6 +26,10 @@ with sync_playwright() as p:
         t=float(sys.argv[3]);w=sys.argv[4] if len(sys.argv)>4 else '';cv={'shot':'1','shotB':'"B"'}.get(w,'0');nm='/cover_b' if w=='shotB' else '/cover'
         open(EPD+nm+'.jpg','wb').write(get(t,.97,'{clean:1,cover:'+cv+'}'))
         subprocess.run(['ffmpeg','-y','-v','error','-i',EPD+nm+'.jpg',EPD+nm+'.png'],check=True);os.remove(EPD+nm+'.jpg');print('cover',EPD+nm+'.png')
+    elif mode=='layout':
+        fps=float(sys.argv[3]) if len(sys.argv)>3 else 6;END=g.evaluate('END')
+        L=[g.evaluate(f'window.layoutNow({i/fps})') for i in range(int(END*fps))]
+        json.dump(L,open(EPD+'/layout.json','w'));print('layout',EPD+'/layout.json',len(L),'frames',e[:3])
     elif mode=='caps':print(json.dumps(g.evaluate('window.CAPS')))
     elif mode=='capbox':
         out=[]
