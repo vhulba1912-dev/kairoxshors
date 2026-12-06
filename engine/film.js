@@ -10,7 +10,7 @@ const val=v=>v[0]=='{'?val(v.slice(1,-1).split('.').reduce((o,k)=>o[k],TK)):v;
 const C={};for(const g of['semantic','component'])for(const k in TK[g])C[k]=val(TK[g][k]);
 await document.fonts.load('40px L');
 const POL=!!ST.polish,LN=TM.lines,END=TM.end,A=k=>LN[k][0],Z=k=>LN[k][1];
-const W=await buildBase(C,POL),{S,cam,r}=W;
+const W=await buildBase(C,POL,ST.setting||'nest'),{S,cam,r}=W;
 // ---- time expressions: 3.2 | "c" | "c-0.07" | "c.end+0.2" | "END-0.62"
 function TT(x){if(typeof x=='number')return x;const m=String(x).match(/^\s*([A-Za-z0-9_]+)(\.end)?\s*([+-]\s*[\d.]+)?\s*$/);if(!m)throw Error('bad time '+x);
  const b=m[1]=='END'?END:m[2]?Z(m[1]):A(m[1]);return b+(m[3]?parseFloat(m[3].replace(/\s/g,'')):0);}

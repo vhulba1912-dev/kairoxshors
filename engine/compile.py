@@ -44,11 +44,14 @@ def rel(lid,t,tm):
 def music_part(mood,a,b):
     m=dict(DEF['moods'][mood]);return {'type':'arp','from':a,'to':b,**m}
 
+SETTINGS=('nest','pond','barn','snow')  # world.js dresses the shared forest edge for each
 def compile_story(beats,tm,seed=1):
     import scenes
     if tm['end']>MAX_LEN:sys.exit(f"script too long: {tm['end']:.1f} s, {tm['end']-MAX_LEN:.1f} s over {MAX_LEN:.0f} s; cut words or gaps")
     lines=lines_from_beats(beats);ids=[L['id'] for L in lines];n=len(ids)
     st={k:copy.deepcopy(DEF[k]) for k in ('polish','start','tail','cardTint','voice','loudness')}
+    st['setting']=beats.get('setting','nest')
+    if st['setting'] not in SETTINGS:sys.exit(f"unknown setting {st['setting']!r}; use one of {', '.join(SETTINGS)}")
     st['world']=beats.get('world',{'nestEgg0':False})  # episode-wide default; film.js resets props to it every frame
     st.update(title=beats.get('title',''),lines=lines,captions={**DEF['captions'],'keys':beats.get('keys',[])},
               cast={'K':{'draw':'kairox','size':DEF['sizes']['kairox']},'H':{'draw':beats['boss'],'size':DEF['sizes'][beats['boss']]},

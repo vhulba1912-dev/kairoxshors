@@ -3,7 +3,8 @@
 // buildLate() the bits added after them. polish=true adds tree variety, swaying grass, drifting clouds, a night sky.
 import * as THREE from 'three';
 export const rnd=i=>{const v=Math.sin(i*91.7)*4375.5;return v-Math.floor(v);};
-export async function buildBase(C,polish){
+export async function buildBase(C,polish,setting='nest'){
+ const SN=setting=='snow';if(SN)C={...C,ground:'#eef5fb',groundStud:'#d3e4f1',foliage:'#e3eef7'};const lf=c=>SN?(c<'#3'?'#cfe0ee':'#eef6fc'):c;
  const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);const DR=new URLSearchParams(location.search).has('draft');r.setSize(DR?540:1080,DR?960:1920,false);r.shadowMap.enabled=true;
  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,540/960,.1,500);
  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
@@ -54,11 +55,24 @@ export async function buildBase(C,polish){
  for(let i=0;i<260;i++){const x=(rnd(i+500)-.5)*38,z=-8+rnd(i+900)*68;if(i%6){const c=add(new THREE.ConeGeometry(.13,.42,4),mat(C.groundStud),x,.2,z);c.castShadow=false;grass.push(c);}else{const f=add(new THREE.SphereGeometry(.14,8,6),mat(i%12?C.reward:C.text),x,.18,z,.07);f.castShadow=false;}}
  if(polish){ // tree variety: round leafy trees and lighter pines between the old ones, plus grass tufts in the Forest
   for(let i=0;i<46;i++){const x=(rnd(i+1300)-.5)*38,z=58+rnd(i+1400)*42;if(Math.abs(x)<7&&z<80||x>3&&x<13&&z<70||x>-15&&x<3&&z<72)continue;const s=.8+rnd(i+1500)*.7;
-   if(i%2){box(.6*s,2.2*s,.6*s,C.wood,x,1.1*s,z);for(const[dx,dy,dz,rr]of[[0,3.3,0,1.5],[-.8,2.7,.3,1.05],[.85,2.8,-.2,1.1]])add(new THREE.IcosahedronGeometry(rr*s,1),mat(i%4==1?'#3f9a3a':'#58b043'),x+dx*s,dy*s,z+dz*s,.2);}
-   else{box(.5*s,1.6*s,.5*s,C.fence,x,.8*s,z);for(let k=0;k<4;k++)add(new THREE.ConeGeometry((1.7-k*.36)*s,1.5*s,8),mat(k%2?'#2f8f3c':'#24763a'),x,(2+k*.85)*s,z,.2);}}
+   if(i%2){box(.6*s,2.2*s,.6*s,C.wood,x,1.1*s,z);for(const[dx,dy,dz,rr]of[[0,3.3,0,1.5],[-.8,2.7,.3,1.05],[.85,2.8,-.2,1.1]])add(new THREE.IcosahedronGeometry(rr*s,1),mat(i%4==1?lf('#3f9a3a'):lf('#58b043')),x+dx*s,dy*s,z+dz*s,.2);}
+   else{box(.5*s,1.6*s,.5*s,C.fence,x,.8*s,z);for(let k=0;k<4;k++)add(new THREE.ConeGeometry((1.7-k*.36)*s,1.5*s,8),mat(k%2?lf('#2f8f3c'):lf('#24763a')),x,(2+k*.85)*s,z,.2);}}
   for(let i=0;i<140;i++){const x=(rnd(i+1700)-.5)*36,z=56+rnd(i+1800)*16;const c=add(new THREE.ConeGeometry(.13,.46,4),mat(C.groundStud),x,.22,z);c.castShadow=false;grass.push(c);}}
+ // ---- setting dressing on the cleared forest edge (scenes stage everything around the nests at z 55-72)
+ const flakes=[];
+ if(setting=='pond'){const px=-.6,pz=67.6;const w=add(new THREE.CircleGeometry(5.4,48),new THREE.MeshLambertMaterial({color:'#47a6e6'}),px,.07,pz);w.rotation.x=-Math.PI/2;w.castShadow=false;
+  const rim=add(new THREE.TorusGeometry(5.4,.32,8,48),mat(C.outline),px,.09,pz);rim.rotation.x=Math.PI/2;rim.castShadow=false;
+  for(let i=0;i<6;i++){const a=i*1.05+.3,R=1.6+rnd(i+20)*2.6;add(new THREE.CylinderGeometry(.75,.75,.08,18),mat('#4cbf5a'),px+Math.cos(a)*R,.13,pz+Math.sin(a)*R,.06);if(i%2)add(new THREE.SphereGeometry(.22,10,8),mat('#ff8fb8'),px+Math.cos(a)*R,.32,pz+Math.sin(a)*R,.05);}
+  for(let i=0;i<30;i++){const a=i/30*Math.PI*2,R=5.9+rnd(i+40)*.7,x=px+Math.cos(a)*R,z=pz+Math.sin(a)*R;if(Math.hypot(x+6,z-63)<2.6||Math.hypot(x+2.5,z-55)<3)continue;add(new THREE.CylinderGeometry(.07,.09,1.5+rnd(i)*1.1,5),mat('#3d8f3a'),x,.9,z,.04);if(i%3==0)add(new THREE.CapsuleGeometry(.15,.5,4,8),mat('#7a4a2a'),x,1.9,z,.05);}}
+ if(setting=='barn'){const bx=1,bz=80;box(10,6,7,'#c8402f',bx,3,bz,.25);for(const d of[-1,1]){const r=box(6.4,.5,7.6,'#7a2a22',bx+d*2.7,7.3,bz,.15);r.rotation.z=-d*.62;}
+  box(4,4.6,.2,'#f4ead8',bx,2.3,bz-3.55,.1);for(const a of[.85,-.85]){const x=box(5.6,.35,.15,'#c8402f',bx,2.3,bz-3.62,.06);x.rotation.z=a;}
+  box(1.6,1.6,.2,'#f4ead8',bx,7.4,bz-3.5,.08);
+  for(const[x,z,y]of[[-10,59,0],[-10.9,60.8,0],[-10.4,59.9,1],[8,62,0],[9.3,61,0]])box(1.7,1,1.1,'#f2c94c',x,.5+y,z,.12);
+  for(let x=-12;x<=-3;x+=2.2)box(.35,1.4,.35,'#8a5a3a',x,.7,69);box(9.6,.25,.2,'#8a5a3a',-7.5,1.1,69,.06);}
+ if(SN){const fm=new THREE.MeshBasicMaterial({color:'#ffffff',fog:false});for(let i=0;i<220;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.07,6,4),fm);f.userData={x:(rnd(i+3000)-.5)*40,z:30+rnd(i+3100)*60,y0:rnd(i+3200)*14,v:.7+rnd(i+3300)*.6};S.add(f);flakes.push(f);}}
+ const snowAt=t=>{for(const f of flakes){const u=f.userData;f.position.set(u.x+Math.sin(t*.8+u.z)*.6,14-((u.y0+t*u.v)%14),u.z);}};snowAt(0);
  function light(n,cards){const L=LOOK[n];S.background=L.bg;S.fog.color.set(L.fog);hemi.color.set(L.h[0]);hemi.groundColor.set(L.h[1]);hemi.intensity=L.h[2];sun.color.set(L.s[0]);sun.intensity=L.s[1];sun.position.set(...L.s[2]);for(const c of clouds)c.material.color.set(L.cloud);for(const c of cards)c.m.material.color.set(L.card);}
- function tick(t){if(!polish)return;for(const c of clouds){const a=c.userData.a+t*.012;c.position.x=Math.cos(a)*160;c.position.z=30+Math.sin(a)*160;c.lookAt(0,c.position.y,30);}
+ function tick(t){snowAt(t);if(!polish)return;for(const c of clouds){const a=c.userData.a+t*.012;c.position.x=Math.cos(a)*160;c.position.z=30+Math.sin(a)*160;c.lookAt(0,c.position.y,30);}
   for(const c of grass)c.rotation.z=Math.sin(t*2.2+c.position.x*.7+c.position.z*.3)*.22;}
  return {r,S,cam,tex,hemi,sun,add,box,mat,sign,egg,gate,sellSign,nestEggs,clouds,light,tick,LOOK};
 }

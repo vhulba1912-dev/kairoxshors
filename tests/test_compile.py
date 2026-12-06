@@ -36,3 +36,7 @@ def test_stolen_nest_egg_hidden_episode_wide():   # the egg was stolen before fr
     b,tm=load();st=C.compile_story(b,tm,seed=1)
     assert st['world']=={'nestEgg0':False}
     b2=dict(b,world={'nestEgg0':True});assert C.compile_story(b2,tm,seed=1)['world']=={'nestEgg0':True}
+def test_settings_flow_to_story():
+    b,tm=load()
+    for s in ('nest','pond','barn','snow'):assert C.compile_story(dict(b,setting=s),tm,seed=1)['setting']==s
+    with pytest.raises(SystemExit,match='unknown setting'):C.compile_story(dict(b,setting='moon'),tm,seed=1)
