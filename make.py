@@ -1,5 +1,7 @@
 """Kairox Shorts maker.  python make.py <cmd> <episode>
   new <ep> [--from ep02_hatched]  scaffold episodes/<ep>/ from episodes/_template (or another episode)
+  ideas          5 story candidates (open cliffhangers first), unused arc x boss x setting
+  posted <ep>    mark an episode posted in log.md
   build <ep>     beats.json -> voice (if lines changed) -> story.json (engine/compile.py) -> stills
   voice <ep>     narration (Kokoro or Phonon) -> vo/*.wav + timing.json, then align (word timings for captions + misheard-word check)
   retime <ep>    re-apply gaps only;  align <ep>  re-run the word timings
@@ -127,10 +129,15 @@ def package(ep):
     md=f"# {ep}\n\n**Title:** {P.get('title','')}\n\n**Backups:**\n"+''.join(f'- {b}\n' for b in P.get('backups',[]))+f"\n**Description:**\n\n{P.get('description','')}\n\n**Tags** ({len(tags)} chars):\n\n{tags}\n\nCTR is not guaranteed; A/B the title and cover if Studio offers it.\n"
     open(d+'/package.md','w').write(md);print(md)
 if __name__=='__main__':
+    if sys.argv[1:2]==['ideas']:run(['python3','engine/ideas.py']);sys.exit()
     if len(sys.argv)<3:sys.exit(__doc__)
     c,ep=sys.argv[1],sys.argv[2]
     if c=='new':new(ep,sys.argv[sys.argv.index('--from')+1] if '--from' in sys.argv else '_template')
     elif c=='build':build(ep)
+    elif c=='posted':
+        p=os.path.join(ROOT,'log.md');t=open(p).read();t2=re.sub(rf'^(\| {re.escape(ep)} \|.*\| )\w+( \|)$',r'\1posted\2',t,flags=re.M)
+        if t2==t:sys.exit(f'{ep} not in log.md')
+        open(p,'w').write(t2);print('posted',ep)
     elif c=='voice':voice(ep)
     elif c=='align':align(ep)
     elif c=='retime':run(['python3','engine/audio.py','retime',ep])
