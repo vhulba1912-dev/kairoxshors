@@ -705,7 +705,10 @@
      "hold": 1,
      "holdChick": "curious"
     }
-   ]
+   ],
+   "world": {
+    "nestEgg0": false
+   }
   },
   {
    "at": "e+1.2",
@@ -755,7 +758,7 @@
     "preset": "push",
     "at": [
      -2.6,
-     1.75,
+     1.92,
      55.6
     ],
     "from": [
@@ -794,7 +797,7 @@
     {
      "type": "like",
      "hit": 0.5,
-     "y": 300,
+     "y": 260,
      "hy": 1750
     },
     {
@@ -802,8 +805,8 @@
      "from": 0.62,
      "text": "pls?",
      "anchor": "K",
-     "dy": -0.05,
-     "dx": -230,
+     "dy": -0.42,
+     "dx": -320,
      "size": 64,
      "bubble": 1,
      "color": "#ff8a2a",
@@ -1416,12 +1419,12 @@
     "from": [
      0,
      0.95,
-     -7.0
+     -8.0
     ],
     "to": [
      0,
      0.95,
-     -6.4
+     -7.4
     ],
     "fov": 40,
     "punch": [
@@ -2206,7 +2209,7 @@
   {
    "name": "swish",
    "at": "b-0.06",
-   "amp": 0.4
+   "amp": 0.6
   },
   {
    "name": "swish",
@@ -2222,13 +2225,13 @@
   {
    "name": "swish",
    "at": "i-0.05",
-   "amp": 0.36,
+   "amp": 0.6,
    "rate": 0.85
   },
   {
    "name": "swish",
    "at": "N-0.62",
-   "amp": 0.36
+   "amp": 0.6
   },
   {
    "name": "tick",
@@ -2344,12 +2347,12 @@
   "limit": 0.78
  },
  "package": {
-  "title": "The Chicken Boss In Steal An Egg Chased Away Her Own Baby 😭🐣 #roblox #stealanegg",
+  "title": "The Chicken Boss In Steal An Egg Chased Away Her Own Baby \ud83d\ude2d\ud83d\udc23 #roblox #stealanegg",
   "backups": [
-   "The Chicken Boss In Steal An Egg Didn't Know It Was Hers 🥚😢 #roblox #stealanegg",
-   "The Chicken Boss In Steal An Egg Finally Got Her Baby Back 🐣❤️ #roblox #stealanegg"
+   "The Chicken Boss In Steal An Egg Didn't Know It Was Hers \ud83e\udd5a\ud83d\ude22 #roblox #stealanegg",
+   "The Chicken Boss In Steal An Egg Finally Got Her Baby Back \ud83d\udc23\u2764\ufe0f #roblox #stealanegg"
   ],
-  "description": "I stole the Chicken Boss's egg in Steal An Egg and kept it warm for 100 days. 🥚\nWhen it hatched, I brought her baby home... and she chased us away. 😭\n\nPart 2 of the Chicken Boss story (Part 1: The Slowest Boss In Steal An Egg).\nSomething was watching from the trees. 👀 Who is it? Comment your guess. Part 3 reveals it.\n\n#roblox #stealanegg #robloxanimation #robloxstory #shorts",
+  "description": "I stole the Chicken Boss's egg in Steal An Egg and kept it warm for 100 days. \ud83e\udd5a\nWhen it hatched, I brought her baby home... and she chased us away. \ud83d\ude2d\n\nPart 2 of the Chicken Boss story (Part 1: The Slowest Boss In Steal An Egg).\nSomething was watching from the trees. \ud83d\udc40 Who is it? Comment your guess. Part 3 reveals it.\n\n#roblox #stealanegg #robloxanimation #robloxstory #shorts",
   "tags": "steal an egg,steal an egg roblox,roblox,roblox animation,roblox story,roblox sad story,steal an egg chicken,chicken boss,steal an egg boss,roblox chicken,baby chick,sad roblox animation,emotional roblox story,roblox animation story,roblox shorts,steal an egg part 2,kairox"
  },
  "cover": "h+1.95",

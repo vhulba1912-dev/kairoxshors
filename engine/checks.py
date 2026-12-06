@@ -17,10 +17,10 @@ def caption_linger(layout,lines,cuts,slack=0.4):
     return bad
 
 def head_crop(layout,w=1080,min_dur=0.45):
-    """a head cut by the left/right frame edge for at least min_dur s (start times of each run)"""
+    """a head cut by the left/right/top frame edge for at least min_dur s (start times of each run)"""
     out=[];run={}
     for f in layout:
-        now={h['id'] for h in f['heads'] if (h['x0']<0<h['x1']) or (h['x0']<w<h['x1'])}
+        now={h['id'] for h in f['heads'] if (h['x0']<0<h['x1']) or (h['x0']<w<h['x1']) or (h['y0']<0<h['y1'])}
         for i in list(run):
             if i not in now:del run[i]
         for i in now:

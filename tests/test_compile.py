@@ -32,3 +32,7 @@ def test_compile_rejects_overlong():
 def test_compile_rejects_like_out_of_range():
     b,tm=load();tm=copy.deepcopy(tm);L=tm['lines']['d'];tm['lines']['d']=[2.0,2.0+L[1]-L[0],L[2]]  # like line voiced at 6%
     with pytest.raises(SystemExit,match='like'):C.compile_story(b,tm,seed=1)
+def test_stolen_nest_egg_hidden_episode_wide():   # the egg was stolen before frame 0; no shot may show it in the nest
+    b,tm=load();st=C.compile_story(b,tm,seed=1)
+    assert st['world']=={'nestEgg0':False}
+    b2=dict(b,world={'nestEgg0':True});assert C.compile_story(b2,tm,seed=1)['world']=={'nestEgg0':True}

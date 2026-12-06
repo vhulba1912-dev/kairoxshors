@@ -92,7 +92,7 @@ def qa(ep):
     R['loopPSNR']=float(re.findall(r'average:([\d.inf]+)',ps)[-1].replace('inf','99'))
     # caption safe zone: away from the Shorts right rail (x>960 for y 900-1700) and the bottom title block (y>1560)
     caps=json.loads(subprocess.run(UVP+['engine/shot.py',ep,'caps'],cwd=ROOT,capture_output=True,text=True).stdout.strip().splitlines()[-1])
-    boxes=json.loads(subprocess.run(UVP+['engine/shot.py',ep,'capbox']+[str((s+e)/2) for s,e,_ in caps],cwd=ROOT,capture_output=True,text=True).stdout.strip().splitlines()[-1])
+    boxes=json.loads(subprocess.run(UVP+['engine/shot.py',ep,'capbox']+[str((s+e)/2) for s,e,*_ in caps],cwd=ROOT,capture_output=True,text=True).stdout.strip().splitlines()[-1])
     bad=[(c[2],[round(v) for v in b]) for c,b in zip(caps,boxes) if b and (b[2]>960 or b[0]<60 or b[3]>1560 or b[1]<1100)]
     R['captions']=len(caps);R['captionsOutsideSafe']=bad;R['maxWordsPerCaption']=max(len(c[2].split()) for c in caps)
     # sfx sync: each cue's energy peak in sfx_only.wav vs. its scheduled time

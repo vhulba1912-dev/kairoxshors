@@ -28,3 +28,6 @@ def test_like_position():
 def test_head_fully_offscreen_is_not_a_crop():
     h={'id':'K','x0':1378,'y0':400,'x1':2261,'y1':700}
     assert checks.head_crop([fr(1+i/6,heads=[h]) for i in range(6)])==[]
+def test_head_crop_top_edge():   # a comb/head cut by the top of the frame is a crop too
+    h={'id':'H','x0':300,'y0':-40,'x1':800,'y1':500}
+    assert checks.head_crop([fr(1+i/6,heads=[h]) for i in range(4)])==[1.0]

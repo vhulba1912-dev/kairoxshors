@@ -108,7 +108,7 @@ const FX=ST.fx||{},WHIP=(FX.whips||[]).map(TT),DIPS=(FX.dips||[]).map(TT),FLASH=
 if(ST.coverShot){const cs={...ST.coverShot,s0:0,d:3};SH.cover=cs;}
 if(ST.coverShotB)SH.coverB={...ST.coverShotB,s0:0,d:3};
 window.render=(t,opt={})=>{let i=0;while(i+1<SH.length&&t>=SH[i+1].s0)i++;
- for(const c of cards){c.off();c.m.scale.setScalar(1);c.sh.scale.setScalar(1);}for(const p of puffs)p.visible=false;nestEggs[0].visible=true;nestEggs[1].visible=true;
+ for(const c of cards){c.off();c.m.scale.setScalar(1);c.sh.scale.setScalar(1);}for(const p of puffs)p.visible=false;nestEggs[0].visible=(ST.world||{}).nestEgg0??true;nestEggs[1].visible=(ST.world||{}).nestEgg1??true;
  const info=opt.cover?playShot(opt.cover=='B'?SH.coverB:SH.cover,t,t):playShot(SH[i],t-SH[i].s0,t);W.tick(t);W.light(info.look,cards);if(ST.cardTint!=null){const tc=new THREE.Color(W.LOOK[info.look].card);for(const c of cards)c.m.material.color.set('#ffffff').lerp(tc,ST.cardTint);}const bg=S.background;for(const o of gate)o.visible=false;sellSign.visible=false;sellStall.visible=cam.position.z<0;
  g.clearRect(0,0,1080,1920);
  LASTBLUR=info.blur||0;

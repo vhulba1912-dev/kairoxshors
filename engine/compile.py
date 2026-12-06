@@ -49,6 +49,7 @@ def compile_story(beats,tm,seed=1):
     if tm['end']>MAX_LEN:sys.exit(f"script too long: {tm['end']:.1f} s, {tm['end']-MAX_LEN:.1f} s over {MAX_LEN:.0f} s; cut words or gaps")
     lines=lines_from_beats(beats);ids=[L['id'] for L in lines];n=len(ids)
     st={k:copy.deepcopy(DEF[k]) for k in ('polish','start','tail','cardTint','voice','loudness')}
+    st['world']=beats.get('world',{'nestEgg0':False})  # episode-wide default; film.js resets props to it every frame
     st.update(title=beats.get('title',''),lines=lines,captions={**DEF['captions'],'keys':beats.get('keys',[])},
               cast={'K':{'draw':'kairox','size':DEF['sizes']['kairox']},'H':{'draw':beats['boss'],'size':DEF['sizes'][beats['boss']]},
                     'C':{'draw':beats['baby'],'size':DEF['sizes'][beats['baby']]},'E':{'draw':'eggc','size':DEF['sizes']['eggc']}},
