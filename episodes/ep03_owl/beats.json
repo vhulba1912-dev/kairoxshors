@@ -1,0 +1,152 @@
+{
+ "arc_name": "watcher reveal",
+ "title": "The Owl Was Watching",
+ "boss": "owl",
+ "baby": "owlet",
+ "setting": "snow",
+ "arc": [
+  "night",
+  "night",
+  "night",
+  "day",
+  "gold",
+  "gold",
+  "dusk",
+  "dusk",
+  "dusk",
+  "dusk",
+  "night",
+  "night"
+ ],
+ "keys": [
+  "eyes",
+  "owl",
+  "stolen",
+  "found",
+  "warm",
+  "cracked",
+  "owl",
+  "like",
+  "back",
+  "tree",
+  "thief",
+  "attacked",
+  "hooted",
+  "froze",
+  "voice",
+  "wings",
+  "who",
+  "stole",
+  "guess",
+  "watching",
+  "hen",
+  "night"
+ ],
+ "beats": [
+  {
+   "id": "a",
+   "scene": "hook",
+   "line": "The eyes / in the trees? / The Owl Boss. / Her egg was stolen too.",
+   "say": "The eyes in the trees? The Owl, Boss. Her egg, was stolen too.",
+   "gap": 0.22,
+   "speed": 1.08,
+   "pill": "IT WAS HER?!"
+  },
+  {
+   "id": "r",
+   "scene": "react",
+   "who": "H",
+   "mood": "sad",
+   "line": "Every night / she watched the hen / hug her baby.",
+   "gap": 0.22,
+   "speed": 1.12
+  },
+  {
+   "id": "b",
+   "scene": "carry",
+   "line": "He found it / and kept it warm / every night.",
+   "gap": 0.2,
+   "speed": 1.15,
+   "days": 40
+  },
+  {
+   "id": "c",
+   "scene": "hatch",
+   "line": "Then it cracked. / A baby owl.",
+   "gap": 0.22,
+   "speed": 1.12
+  },
+  {
+   "id": "d",
+   "scene": "like",
+   "line": "Hit like / if she gets / her baby back.",
+   "gap": 0.5,
+   "speed": 1.18
+  },
+  {
+   "id": "e",
+   "scene": "talk",
+   "line": "He took it / to her tree.",
+   "gap": 0.25,
+   "speed": 1.15
+  },
+  {
+   "id": "f",
+   "scene": "chase",
+   "line": "She thought / he was the thief. / She attacked.",
+   "gap": 0.9,
+   "speed": 1.1
+  },
+  {
+   "id": "g",
+   "scene": "turn",
+   "line": "The baby turned / and hooted.",
+   "gap": 0.4,
+   "speed": 0.98
+  },
+  {
+   "id": "h",
+   "scene": "freeze",
+   "line": "She froze. / She knew that voice.",
+   "gap": 0.55,
+   "speed": 0.95
+  },
+  {
+   "id": "i",
+   "scene": "reunion",
+   "line": "Her wings / wrapped around it.",
+   "gap": 1.6,
+   "speed": 0.95
+  },
+  {
+   "id": "j",
+   "scene": "comment",
+   "line": "But who stole it? / Comment your guess.",
+   "say": "But who stole it? Comment, your guess.",
+   "gap": 0.3,
+   "speed": 1.0,
+   "guesses": [
+    "THE FOX?",
+    "A NOOB?",
+    "THE HEN?!",
+    "PART 4!"
+   ]
+  },
+  {
+   "id": "k",
+   "scene": "loop",
+   "line": "Someone was still watching...",
+   "gap": 0.12,
+   "speed": 1.0
+  }
+ ],
+ "package": {
+  "title": "The Owl Boss In Steal An Egg Was Watching The Whole Time 👀🦉 #roblox #stealanegg",
+  "backups": [
+   "The Owl Boss In Steal An Egg Lost Her Baby Too 😭🦉 #roblox #stealanegg",
+   "The Owl Boss In Steal An Egg Attacked The Wrong Guy 😳🥚 #roblox #stealanegg"
+  ],
+  "description": "The eyes in the trees were the Owl Boss in Steal An Egg. 👀🦉\nSomeone stole her egg too. I found it, kept it warm for 40 days, and brought her baby home... and she attacked me. 😭\n\nPart 3 of the Steal An Egg boss story (Part 2: The Chicken Boss Chased Away Her Own Baby).\nWho stole the Owl Boss's egg? Comment your guess. Part 4 reveals it.\n\n#roblox #stealanegg #robloxanimation #robloxstory #shorts",
+  "tags": "steal an egg,steal an egg roblox,roblox,roblox animation,roblox story,roblox sad story,steal an egg owl,owl boss,steal an egg boss,roblox owl,baby owl,sad roblox animation,emotional roblox story,roblox animation story,roblox shorts,steal an egg part 3,kairox"
+ }
+}

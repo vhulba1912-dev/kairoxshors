@@ -1,8 +1,14 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0;background:#8fd0ff"><canvas id="c" width="2800" height="1600"></canvas>
-<script type="module">import{noob,hen,kairox,chick,eggc}from'./chars.js';const g=document.getElementById('c').getContext('2d');g.lineJoin=g.lineCap='round';
+<script type="module">import*as CH from'./chars.js';const{noob,hen,kairox,chick,eggc}=CH;const g=document.getElementById('c').getContext('2d');g.lineJoin=g.lineCap='round';
 const at=(x,y,s,f)=>{g.save();g.translate(x,y);g.scale(s,s);f();g.restore();};
 const mode=new URLSearchParams(location.search).get('m')||'cmp';
-if(mode=='cmp'){g.canvas.width=1800;g.canvas.height=900;g.lineJoin=g.lineCap='round';g.fillStyle='#8fd0ff';g.fillRect(0,0,1800,900);
+const Q=new URLSearchParams(location.search);
+if(mode=='kinds'){const K=Q.get('k').split(','),BM=['angry','sad','cry','shock','hope','joy','love'],CM=['curious','peeping','sleepy','joy','scared','sad'];
+ g.canvas.width=2800;g.canvas.height=420*K.length;g.lineJoin=g.lineCap='round';g.fillStyle='#8fd0ff';g.fillRect(0,0,2800,g.canvas.height);
+ K.forEach((k,r)=>{const baby=['chick','duckling','owlet','cygnet'].includes(k),M=baby?CM:BM;
+  M.forEach((m,i)=>at(200+i*390,220+r*420,baby?.62:.55,()=>CH[k](g,.5+i*.1,{mood:m,tears:m=='sad'||m=='cry'?.6:0,sit:!baby&&m=='love'?1:0})));
+  if(!baby)at(2650,220+r*420,.45,()=>CH[k](g,.3,{mood:'angry',run:1}));});}
+else if(mode=='cmp'){g.canvas.width=1800;g.canvas.height=900;g.lineJoin=g.lineCap='round';g.fillStyle='#8fd0ff';g.fillRect(0,0,1800,900);
  at(300,470,.95,()=>noob(g,.5,{mood:'happy'}));at(900,470,.95,()=>kairox(g,.5,{mood:'happy'}));at(1500,470,.82,()=>hen(g,.5,{mood:'hope'}));
  g.font='64px sans-serif';g.textAlign='center';g.fillStyle='#170b12';['old noob','Kairox','Chicken'].forEach((s,i)=>g.fillText(s,300+i*600,860));}
 else{['happy','joy','determined','scared','sad','cry','guilty'].forEach((m,i)=>at(200+i*400,330,.62,()=>kairox(g,.5,{mood:m,run:m=='determined'?1:0,hold:m=='scared'?1:0})));

@@ -13,8 +13,10 @@ def rate(x,r):return np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x)
 def dur(p):return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
 def spoken(text):return re.sub(r'\s*/\s*',' ',text).strip()
 
-def voice(ep):
+def voice(ep,only=None):
+    """only: line ids to regenerate; the others keep their vo/<id>.wav and word times"""
     D=os.path.join(ROOT,'episodes',ep);ST=json.load(open(D+'/story.json'));os.makedirs(D+'/vo',exist_ok=True)
+    OW=(json.load(open(D+'/timing.json')).get('words',{}) if only and os.path.exists(D+'/timing.json') else {})
     V=ST.get('voice',{});P=V.get('pitch',1.05);KO=V.get('engine')=='kokoro'
     if KO:
         from kokoro import KPipeline;import soundfile as sf,numpy as np;kp=KPipeline(lang_code=V.get('lang','a'))
@@ -22,15 +24,21 @@ def voice(ep):
         import ptts;t=ptts.TTS("hf://gradium/phonon-31m-en",lang="en",quant="q8")
     S={};c=ST.get('start',.05);WS={}
     for L in ST['lines']:
+        if only and L['id'] not in only:
+            d=dur(f"{D}/vo/{L['id']}.wav");S[L['id']]=[round(c,3),round(c+d,3),L['text']];c+=d+L.get('gap',.15)
+            if L['id'] in OW:WS[L['id']]=OW[L['id']]
+            continue
         raw=D+'/vo/raw.wav';txt=L.get('say',spoken(L['text']));p=L.get('pitch',P);sp=L.get('speed',1.1)
         trim="silenceremove=start_periods=1:start_threshold=-60dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse"
+        # kokoro lines end where speech falls 40 dB below its peak (+80 ms, 60 ms fade): a -55 dBFS silence trim chopped real
+        # speech tails, and the last token's end_ts includes trailing pause
         if KO:  # kokoro paces natively and reports per-word times: trim exactly around the words and keep those times for captions
             A=[];tok=[];o=0.0
             for x in kp(txt,voice=L.get('voice',V.get('name','am_michael')),speed=sp):
                 a=x.audio.numpy();A.append(a);tok+=[(q.text,q.start_ts+o,q.end_ts+o) for q in x.tokens if q.start_ts is not None];o+=len(a)/24000
             sf.write(raw,np.concatenate(A),24000);sp=1.0
             wd=[(a0,b0) for q,a0,b0 in tok if re.search(r'[A-Za-z0-9]',q)];lead=max(0,wd[0][0]-.03)
-            trim=f"atrim=start={lead:.3f},asetpts=PTS-STARTPTS,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse";cap=spoken(L['text']).split()
+            au=np.concatenate(A);n=240;rr=np.sqrt(np.convolve(au*au,np.ones(n)/n,'same'));end=min(o,np.where(rr>rr.max()*.01)[0][-1]/24000+.08);trim=f"atrim=start={lead:.3f}:end={end:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={end-lead-.06:.3f}:d=0.06";cap=spoken(L['text']).split()
             if len(wd)==len(cap):WS[L['id']]=[[round((a0-lead)/p,3),round((b0-lead)/p,3)] for a0,b0 in wd]
             else:print('word count mismatch',L['id'],len(wd),len(cap))
         else:t.save(raw,txt,voice=L.get('voice',V.get('name','Easton')))
@@ -39,7 +47,7 @@ def voice(ep):
         subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af",f,"-ac","1",f"{D}/vo/{L['id']}.wav"],check=True)
         d=dur(f"{D}/vo/{L['id']}.wav");S[L['id']]=[round(c,3),round(c+d,3),L['text']];c+=d+L.get('gap',.15)
         print(L['id'],S[L['id']][:2],flush=True)
-    os.remove(D+'/vo/raw.wav')
+    if os.path.exists(D+'/vo/raw.wav'):os.remove(D+'/vo/raw.wav')
     json.dump({"lines":S,"end":round(c+ST.get('tail',.35),3),**({"words":WS,"wordsrc":"tts"} if WS else {})},open(D+'/timing.json','w'),indent=1);print('end',round(c+ST.get('tail',.35),2))
 
 def retime(ep):
@@ -149,4 +157,5 @@ def synth():
 if __name__=='__main__':
     cmd=sys.argv[1]
     if cmd=='synth':synth()
-    else:{'voice':voice,'mix':mix,'retime':retime}[cmd](sys.argv[2])
+    elif cmd=='voice':voice(sys.argv[2],sys.argv[sys.argv.index('--only')+1].split(',') if '--only' in sys.argv else None)
+    else:{'mix':mix,'retime':retime}[cmd](sys.argv[2])

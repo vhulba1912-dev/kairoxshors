@@ -1,0 +1,15 @@
+{"polish":true,"start":0.05,"tail":0.55,"cardTint":0.3,
+ "voice":{"engine":"kokoro","name":"am_michael","pitch":1.0},
+ "loudness":{"target":-13.8,"limit":0.78},
+ "captions":{"mode":"phrase","y":1380,"maxW":800,"from":0.07},
+ "sizes":{"kairox":3.9,"noob":3.9,"hen":5.1,"chick":1.6,"eggc":2.4,"duck":4.6,"duckling":1.5,"owl":5.0,"owlet":1.6,"swan":5.4,"cygnet":1.7},
+ "music_level":0.36,
+ "moods":{
+  "sad":{"prog":["Am","F"],"step":0.3,"amp":0.28,"strings":0.06},
+  "tense":{"prog":["Am","F"],"step":0.2,"amp":0.32,"strings":0.06},
+  "warm":{"prog":["F","C","G","Am"],"step":0.3,"amp":0.28,"strings":0.08},
+  "still":{"prog":["Am","F"],"step":0.78,"amp":0.3,"strings":0.07,"bass":false},
+  "hope":{"prog":["C","G","Am","F"],"step":0.3,"amp":0.36,"oct":12,"bass":true,"strings":0.22,"mel":0.9},
+  "eerie":{"prog":["Am","F"],"step":0.62,"amp":0.24,"bass":true,"strings":0.05}},
+ "swish":{"name":"swish","amp":0.4}
+}

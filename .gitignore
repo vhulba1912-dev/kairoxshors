@@ -11,3 +11,8 @@ episodes/*/music*.wav
 episodes/*/vo_phonon/
 ep01_chicken/
 ref/*.mp4
+episodes/ep02_rebuilt/
+.claude/skills/editing-videos/library/sfx/
+.claude/skills/editing-videos/library/music/
+.done/
+vo/.lines
