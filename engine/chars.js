@@ -54,7 +54,7 @@ function bird(g,t,o,S){
  g.beginPath();g.ellipse(0,0,152,164,0,0,7);g.fillStyle=S.body;g.fill();if(S.cap)cap(g,S);shade(g,()=>g.ellipse(0,0,152,164,0,0,7));oval(g,0,0,152,164,null,10);
  for(const[x,y]of[[-40,96],[0,112],[40,96],[-20,128],[22,128]])curve(g,[x-14,y-6],[x,y+8],[x+14,y-6],6,S.chest);
  for(const d of[-1,1]){g.save();g.translate(d*132,4);g.rotate(run?d*(-1+Math.sin(t*20*run)*.5):droop?d*-.12:mood=='joy'||mood=='love'?d*(-.7+Math.sin(t*12)*.2):d*.28);
-  P(g,[[-d*8,-40],[d*52,-18],[d*66,40],[d*58,96],[d*40,70],[d*26,104],[d*12,74],[-d*6,88],[-d*22,30]],S.wing,9);curve(g,[d*8,0],[d*34,22],[d*34,52],6,S.wingLine);if(S.band)curve(g,[d*20,58],[d*42,66],[d*52,84],14,S.band);g.restore();}
+  P(g,[[-d*8,-40],[d*52,-18],[d*66,40],[d*58,96],[d*40,70],[d*26,104],[d*12,74],[-d*6,88],[-d*22,30]],S.wing,9);curve(g,[d*8,0],[d*34,22],[d*34,52],6,S.wingLine);if(S.band)curve(g,[d*14,30],[d*36,44],[d*56,40],13,S.band);g.restore();}
  // comb
  crest(g,t,S,droop,run);
  const blink=((t+1.1)%3.3)<.12;
@@ -100,7 +100,7 @@ function beak(g,S,open){
  else if(S.beak=='owl'){if(open)oval(g,0,10+open*.3,20,8+open*.4,'#7a1830',7);P(g,[[-22,-32],[22,-32],[0,12]],S.bill,8);}
  else{oval(g,0,-28,30,22,'#1d1a22',0);P(g,[[-40,-18],[0,-36],[40,-18],[0,14]],S.bill,9);
   if(open)P(g,[[-30,-10],[0,10],[30,-10],[0,14+open]],'#7a1830',8);
-  P(g,[[-30,open?2+open*.5:-6],[0,14+open],[30,open?2+open*.5:-6],[0,28+open]],'#e8721c',8);oval(g,0,-34,13,10,'#1d1a22',6);}}
+  P(g,[[-30,open?2+open*.5:-6],[0,14+open],[30,open?2+open*.5:-6],[0,28+open]],'#e8721c',8);oval(g,0,-44,22,16,'#1d1a22',6);}}
 export function hen(g,t,o={}){bird(g,t,o,HEN);}
 export function duck(g,t,o={}){bird(g,t,o,DUCK);}
 export function owl(g,t,o={}){bird(g,t,o,OWL);}
@@ -146,7 +146,7 @@ function baby(g,t,o,S){
  for(const d of[-1,1]){g.save();g.translate(d*124,20);g.rotate(d*(-.3-up*(.9+Math.sin(t*16)*.3))+(run?d*Math.sin(t*26)*.4:0));oval(g,d*16,8,30,44,S.wing,8,d*.5);g.restore();}
  // face
  const blink=((t+.7)%2.7)<.12&&mood!='sleepy'&&mood!='joy';
- for(const d of[-1,1]){const x=d*48+look,y=-24;if(S.disc)oval(g,x,y,44,46,S.disc,6);
+ for(const d of[-1,1]){const x=d*48+look,y=-24;if(S.disc)oval(g,x,y,46,48,S.disc,0);
   if(mood=='joy'){curve(g,[x-20,y+8],[x,y-18],[x+20,y+8],11);oval(g,d*82,14,20,11,'rgba(255,90,130,.55)',0);}
   else if(mood=='sleepy'||blink){curve(g,[x-20,y+2],[x,y+12],[x+20,y+2],10);}
   else{const big=S.bigEyes||mood=='curious'||mood=='peeping'||mood=='sad';oval(g,x,y,big?30:24,big?34:28,'#fff',7);const r=mood=='scared'?8:big?20:14;oval(g,x+d*2,y+5,r,r,INK,0);oval(g,x+d*2+7,y-4,big?9:6,big?9:6,'#fff',0);if(big)oval(g,x+d*2-6,y+13,4,4,'#fff',0);}
