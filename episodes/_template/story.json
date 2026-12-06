@@ -1,0 +1,365 @@
+{
+ "title": "Episode title",
+ "polish": true,
+ "voice": {
+  "name": "Easton",
+  "pitch": 1.05
+ },
+ "start": 0.05,
+ "tail": 0.85,
+ "lines": [
+  {
+   "id": "a",
+   "text": "Hook line / with the stake.",
+   "speed": 1.0,
+   "gap": 0.22
+  },
+  {
+   "id": "b",
+   "text": "Second line. / Keep phrases / short.",
+   "speed": 1.05,
+   "gap": 0.2
+  }
+ ],
+ "captions": {
+  "mode": "phrase",
+  "y": 1380,
+  "maxW": 860,
+  "keys": [
+   "stake"
+  ]
+ },
+ "cast": {
+  "K": {
+   "draw": "kairox",
+   "size": 3.9
+  },
+  "H": {
+   "draw": "hen",
+   "size": 5.1
+  },
+  "C": {
+   "draw": "chick",
+   "size": 1.6
+  },
+  "E": {
+   "draw": "eggc",
+   "size": 2.4
+  }
+ },
+ "fx": {
+  "whips": [
+   "b-0.06"
+  ],
+  "dips": [],
+  "flashes": []
+ },
+ "shots": [
+  {
+   "at": 0,
+   "light": "gold",
+   "blur": 4,
+   "note": "hook: egg cracking on Kairox's plot",
+   "cam": {
+    "preset": "push",
+    "at": [
+     12.5,
+     1.2,
+     17.6
+    ],
+    "from": [
+     0,
+     0.6,
+     -6.4
+    ],
+    "to": [
+     0,
+     0.5,
+     -5.5
+    ],
+    "dur": 0.95,
+    "fov": 48,
+    "punch": [
+     0,
+     0.42
+    ],
+    "shake": 0.03
+   },
+   "chars": [
+    {
+     "id": "E",
+     "x": 12,
+     "z": 17,
+     "crack": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.42,
+       0.75,
+       "l"
+      ]
+     ],
+     "wob": 1
+    },
+    {
+     "id": "K",
+     "x": 13.6,
+     "z": 19.8,
+     "mood": "scared",
+     "y": {
+      "v": 0,
+      "abs": [
+       0.12,
+       14
+      ]
+     }
+    }
+   ],
+   "over": [
+    {
+     "type": "word",
+     "from": 0.42,
+     "text": "CRACK!",
+     "anchor": "E",
+     "dy": 0.9,
+     "size": 84,
+     "color": "#ffe03d",
+     "rot": -0.12,
+     "rise": 60
+    }
+   ]
+  },
+  {
+   "at": "a+0.86",
+   "light": "gold",
+   "blur": 6,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -6,
+     2.25,
+     63
+    ],
+    "from": [
+     -0.6,
+     0.45,
+     -8
+    ],
+    "to": [
+     -0.4,
+     0.35,
+     -6.4
+    ],
+    "fov": 44
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -6,
+     "z": 63,
+     "mood": "sad",
+     "sit": 1,
+     "ground": 0.5,
+     "tears": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.7
+      ]
+     ],
+     "look": -4
+    }
+   ],
+   "over": [
+    {
+     "type": "pill",
+     "text": "HER EGG: GONE",
+     "color": "#e8433f",
+     "y": 260,
+     "pop": 5,
+     "from": 0.08
+    }
+   ]
+  },
+  {
+   "at": "b-0.06",
+   "light": "night",
+   "blur": 5,
+   "cam": {
+    "preset": "push",
+    "at": [
+     11.6,
+     2.2,
+     17
+    ],
+    "from": [
+     1.1,
+     0.45,
+     -6.6
+    ],
+    "to": [
+     0.7,
+     0.3,
+     -5.2
+    ],
+    "fov": 44
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": 11.6,
+     "z": 17,
+     "mood": "happy",
+     "hold": 1,
+     "tilt": {
+      "v": 0,
+      "sin": [
+       0.05,
+       2.2
+      ]
+     }
+    }
+   ],
+   "over": [
+    {
+     "type": "sparkles",
+     "anchor": "K",
+     "dy": -0.4,
+     "n": 6,
+     "r": 190,
+     "s": 16,
+     "from": 0.3
+    }
+   ]
+  }
+ ],
+ "music": {
+  "level": 0.36,
+  "parts": [
+   {
+    "type": "arp",
+    "from": 0,
+    "to": "b-0.1",
+    "step": 0.215,
+    "amp": 0.3,
+    "prog": [
+     "Am",
+     "F"
+    ],
+    "strings": 0.05
+   },
+   {
+    "type": "melody",
+    "from": "b+0.15",
+    "beat": 0.3,
+    "notes": [
+     4,
+     7,
+     9,
+     7,
+     4,
+     2,
+     4,
+     null,
+     4,
+     7,
+     9,
+     12,
+     11,
+     9,
+     7,
+     null
+    ],
+    "amp": 0.2,
+    "oct": 12
+   }
+  ],
+  "gain": [
+   [
+    0,
+    1
+   ],
+   [
+    "f.end",
+    1
+   ],
+   [
+    "f.end+0.15",
+    0.22
+   ],
+   [
+    "g-0.1",
+    0.4
+   ],
+   [
+    "g+0.2",
+    1.0
+   ],
+   [
+    "i",
+    1.1
+   ],
+   [
+    "i+0.6",
+    1.6
+   ],
+   [
+    "j",
+    1.2
+   ],
+   [
+    "N",
+    1
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "name": "crack",
+   "at": 0.02,
+   "amp": 0.5
+  },
+  {
+   "name": "crack",
+   "at": 0.42,
+   "amp": 0.35,
+   "rate": 1.1
+  },
+  {
+   "name": "swish",
+   "at": "b-0.06",
+   "amp": 0.22
+  },
+  {
+   "name": "tick",
+   "at": "b+1.62",
+   "amp": 0.16,
+   "rate": 1.3,
+   "rateStep": 0.03,
+   "len": 0.12,
+   "cue": false,
+   "n": 10,
+   "span": 1.1,
+   "pow": 1.2
+  }
+ ],
+ "loudness": {
+  "target": -14.6,
+  "limit": 0.84
+ },
+ "package": {
+  "title": "The [X] Boss In Steal An Egg [twist] 🥚😢 #roblox #stealanegg",
+  "backups": [],
+  "description": "Hook.\n\nTease.\n\nComment ___ so ...\n\n#roblox #stealanegg #shorts\n@Kairox",
+  "tags": "roblox, steal an egg"
+ },
+ "cover": "b+0.5"
+}

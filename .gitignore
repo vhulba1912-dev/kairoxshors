@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+.cache/
+.superpowers/
+*.zip
+*.log
+episodes/*/frames/
+episodes/*/*.mp4
+episodes/*/mix.wav
+episodes/*/music*.wav
+episodes/*/vo_phonon/
+ep01_chicken/
+ref/*.mp4

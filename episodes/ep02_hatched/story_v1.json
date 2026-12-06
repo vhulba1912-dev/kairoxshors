@@ -1,0 +1,2277 @@
+{
+ "title": "The Egg He Stole Hatched",
+ "polish": true,
+ "voice": {
+  "name": "Easton",
+  "pitch": 1.05
+ },
+ "start": 0.05,
+ "tail": 0.85,
+ "lines": [
+  {
+   "id": "a",
+   "text": "The egg he stole / was hers.",
+   "speed": 1.0,
+   "gap": 0.22
+  },
+  {
+   "id": "b",
+   "text": "He kept it warm / at his base. / Every night. / A hundred days.",
+   "speed": 1.05,
+   "gap": 0.2
+  },
+  {
+   "id": "c",
+   "text": "Then it cracked. / A tiny chick. / And it followed him / everywhere.",
+   "speed": 1.06,
+   "gap": 0.22
+  },
+  {
+   "id": "e",
+   "text": "He carried it back / to the Forest. / To the nest / where she waited.",
+   "speed": 1.02,
+   "gap": 0.25
+  },
+  {
+   "id": "d",
+   "text": "Smash like, / so the chick / finds its mother.",
+   "speed": 1.1,
+   "gap": 0.7
+  },
+  {
+   "id": "f",
+   "text": "She didn't know it. / She chased them / both away. / Right out / of the Forest.",
+   "speed": 1.0,
+   "gap": 1.1
+  },
+  {
+   "id": "g",
+   "text": "But the chick stopped. / And peeped.",
+   "speed": 0.9,
+   "pitch": 1.03,
+   "level": 0.82,
+   "gap": 0.4
+  },
+  {
+   "id": "h",
+   "text": "She froze. / Mothers / always know.",
+   "speed": 0.88,
+   "pitch": 1.03,
+   "level": 0.82,
+   "gap": 0.55
+  },
+  {
+   "id": "i",
+   "text": "And she never / chased him again.",
+   "speed": 0.88,
+   "pitch": 1.03,
+   "level": 0.88,
+   "gap": 1.8
+  },
+  {
+   "id": "j",
+   "text": "Comment PART 3 / for the chick's / first day.",
+   "say": "Comment part three, for the chick's first day.",
+   "speed": 1.08,
+   "gap": 0.2
+  },
+  {
+   "id": "k",
+   "text": "Never forget...",
+   "speed": 0.98,
+   "gap": 0.12
+  }
+ ],
+ "captions": {
+  "mode": "phrase",
+  "y": 1380,
+  "maxW": 800,
+  "keys": [
+   "egg",
+   "stole",
+   "hers",
+   "warm",
+   "hundred",
+   "cracked",
+   "chick",
+   "everywhere",
+   "like",
+   "mother",
+   "forest",
+   "waited",
+   "chased",
+   "away",
+   "stopped",
+   "peeped",
+   "froze",
+   "mothers",
+   "know",
+   "never",
+   "part",
+   "3",
+   "forget"
+  ],
+  "from": 0.07
+ },
+ "cast": {
+  "K": {
+   "draw": "kairox",
+   "size": 3.9
+  },
+  "H": {
+   "draw": "hen",
+   "size": 5.1
+  },
+  "C": {
+   "draw": "chick",
+   "size": 1.6
+  },
+  "E": {
+   "draw": "eggc",
+   "size": 2.4
+  }
+ },
+ "fx": {
+  "whips": [
+   "b-0.06",
+   "c-0.05",
+   "f+1.12",
+   "i-0.05"
+  ],
+  "dips": [],
+  "flashes": [
+   "c+0.55",
+   "i+1.2"
+  ]
+ },
+ "shots": [
+  {
+   "at": 0,
+   "light": "gold",
+   "blur": 4,
+   "note": "hook: egg cracking on Kairox's plot",
+   "cam": {
+    "preset": "push",
+    "at": [
+     12.5,
+     1.2,
+     17.6
+    ],
+    "from": [
+     0,
+     0.6,
+     -6.4
+    ],
+    "to": [
+     0,
+     0.5,
+     -5.5
+    ],
+    "dur": 0.95,
+    "fov": 48,
+    "punch": [
+     0.06,
+     0.42
+    ],
+    "shake": 0.03
+   },
+   "chars": [
+    {
+     "id": "E",
+     "x": 12,
+     "z": 17,
+     "crack": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.42,
+       0.75,
+       "l"
+      ]
+     ],
+     "wob": 1
+    },
+    {
+     "id": "K",
+     "x": 13.6,
+     "z": 19.8,
+     "mood": "scared",
+     "y": {
+      "v": 0,
+      "abs": [
+       0.12,
+       14
+      ]
+     }
+    }
+   ],
+   "over": [
+    {
+     "type": "word",
+     "from": 0.42,
+     "text": "CRACK!",
+     "anchor": "E",
+     "dy": 0.9,
+     "size": 84,
+     "color": "#ffe03d",
+     "rot": -0.12,
+     "rise": 60
+    }
+   ]
+  },
+  {
+   "at": "a+0.86",
+   "light": "gold",
+   "blur": 6,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -6,
+     2.25,
+     63
+    ],
+    "from": [
+     -0.6,
+     0.45,
+     -8
+    ],
+    "to": [
+     -0.4,
+     0.35,
+     -6.4
+    ],
+    "fov": 44
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -6,
+     "z": 63,
+     "mood": "sad",
+     "sit": 1,
+     "ground": 0.5,
+     "tears": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.7
+      ]
+     ],
+     "look": -4
+    }
+   ],
+   "over": [
+    {
+     "type": "pill",
+     "text": "HER EGG: GONE",
+     "color": "#e8433f",
+     "y": 260,
+     "pop": 5,
+     "from": 0.08
+    }
+   ]
+  },
+  {
+   "at": "b-0.06",
+   "light": "night",
+   "blur": 5,
+   "cam": {
+    "preset": "push",
+    "at": [
+     11.6,
+     2.2,
+     17
+    ],
+    "from": [
+     1.1,
+     0.45,
+     -6.6
+    ],
+    "to": [
+     0.7,
+     0.3,
+     -5.2
+    ],
+    "fov": 44
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": 11.6,
+     "z": 17,
+     "mood": "happy",
+     "hold": 1,
+     "tilt": {
+      "v": 0,
+      "sin": [
+       0.05,
+       2.2
+      ]
+     }
+    }
+   ],
+   "over": [
+    {
+     "type": "sparkles",
+     "anchor": "K",
+     "dy": -0.4,
+     "n": 6,
+     "r": 190,
+     "s": 16,
+     "from": 0.3
+    }
+   ]
+  },
+  {
+   "at": "b+1.62",
+   "light": [
+    [
+     0,
+     "night"
+    ],
+    [
+     0.25,
+     "day"
+    ],
+    [
+     0.4,
+     "night"
+    ],
+    [
+     0.6,
+     "gold"
+    ],
+    [
+     0.75,
+     "night"
+    ],
+    [
+     0.95,
+     "day"
+    ],
+    [
+     1.08,
+     "night"
+    ]
+   ],
+   "cam": {
+    "preset": "orbit",
+    "center": [
+     12,
+     17
+    ],
+    "r": 6.2,
+    "a0": -0.7,
+    "a1": 0.25,
+    "h": 3.1,
+    "look": [
+     11.6,
+     1.3,
+     17
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "id": "E",
+     "x": 12.4,
+     "z": 17,
+     "glow": 0.6
+    },
+    {
+     "id": "K",
+     "x": 10.6,
+     "z": 17.3,
+     "mood": [
+      [
+       0,
+       "happy"
+      ],
+      [
+       0.7,
+       "sad"
+      ],
+      [
+       1.0,
+       "happy"
+      ]
+     ],
+     "look": 8
+    }
+   ],
+   "over": [
+    {
+     "type": "pill",
+     "text": "DAY {n}",
+     "num": [
+      [
+       0,
+       1
+      ],
+      [
+       "95%",
+       100,
+       "in"
+      ]
+     ],
+     "color": "#6a3df0",
+     "y": 250,
+     "pulse": [
+      0.06,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "at": "c-0.05",
+   "light": "day",
+   "blur": 6,
+   "cam": {
+    "preset": "push",
+    "at": [
+     12,
+     1.05,
+     17
+    ],
+    "from": [
+     0,
+     0.4,
+     -3.6
+    ],
+    "to": [
+     0,
+     0.3,
+     -2.9
+    ],
+    "fov": 42,
+    "punch": [
+     0.05,
+     0.55
+    ]
+   },
+   "chars": [
+    {
+     "id": "E",
+     "x": 12,
+     "z": 17,
+     "crack": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.45,
+       1,
+       "l"
+      ]
+     ],
+     "wob": [
+      [
+       0,
+       1
+      ],
+      [
+       0.55,
+       0,
+       "step"
+      ]
+     ],
+     "open": [
+      [
+       0.55,
+       0
+      ],
+      [
+       0.95,
+       1,
+       "out"
+      ]
+     ],
+     "mood": "curious",
+     "glow": [
+      [
+       0.4,
+       0
+      ],
+      [
+       0.6,
+       1
+      ],
+      [
+       1.1,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "over": [
+    {
+     "type": "sparkles",
+     "from": 0.55,
+     "anchor": "E",
+     "dy": 0.2,
+     "n": 9,
+     "r": 230,
+     "s": 24
+    }
+   ]
+  },
+  {
+   "at": "c+1.06",
+   "light": "day",
+   "blur": 7,
+   "cam": {
+    "preset": "push",
+    "at": [
+     12,
+     0.75,
+     16.6
+    ],
+    "from": [
+     -0.3,
+     0.45,
+     -3.2
+    ],
+    "to": [
+     -0.2,
+     0.35,
+     -2.5
+    ],
+    "fov": 40
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": 10.3,
+     "z": 17.9,
+     "mood": "joy"
+    },
+    {
+     "id": "C",
+     "x": 12,
+     "z": 16.6,
+     "mood": [
+      [
+       0,
+       "curious"
+      ],
+      [
+       0.45,
+       "peeping"
+      ]
+     ],
+     "shell": 1,
+     "hop": [
+      0.12,
+      9
+     ]
+    }
+   ],
+   "over": [
+    {
+     "type": "word",
+     "from": 0.5,
+     "text": "peep!",
+     "anchor": "C",
+     "dy": 0.55,
+     "dx": 150,
+     "size": 66,
+     "bubble": 1,
+     "color": "#ff8a2a",
+     "rot": 0.1
+    }
+   ]
+  },
+  {
+   "at": "c+1.88",
+   "light": "day",
+   "blur": 3,
+   "cam": {
+    "preset": "side",
+    "z": {
+     "lin": [
+      13.0,
+      2.4
+     ]
+    },
+    "x": -6.2,
+    "h": 2.0,
+    "ly": 1.4,
+    "fov": 50
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": 0,
+     "z": {
+      "lin": [
+       13.8,
+       2.4
+      ]
+     },
+     "mood": "joy",
+     "run": 0.55,
+     "look": -8
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "z": {
+      "lin": [
+       12.3,
+       2.4
+      ]
+     },
+     "mood": "joy",
+     "run": 0.8,
+     "hop": [
+      0.35,
+      11
+     ]
+    }
+   ],
+   "over": [
+    {
+     "type": "hearts",
+     "from": 0.6,
+     "x": 540,
+     "y": 1150,
+     "n": 6
+    }
+   ]
+  },
+  {
+   "at": "e-0.06",
+   "light": "gold",
+   "blur": 3,
+   "cam": {
+    "pos": [
+     -1.4,
+     2.7,
+     {
+      "lin": [
+       34.2,
+       1.7
+      ]
+     }
+    ],
+    "look": [
+     0.2,
+     1.5,
+     {
+      "lin": [
+       40.5,
+       1.7
+      ]
+     }
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": 0.2,
+     "z": {
+      "lin": [
+       40.5,
+       1.7
+      ]
+     },
+     "mood": "determined",
+     "run": 0.45,
+     "hold": 1,
+     "holdChick": "curious"
+    }
+   ]
+  },
+  {
+   "at": "e+1.46",
+   "light": "gold",
+   "blur": 4,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "pos": [
+     -3.4,
+     2.3,
+     {
+      "lin": [
+       49.2,
+       0.5
+      ]
+     }
+    ],
+    "look": [
+     -5.6,
+     1.9,
+     62
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -6,
+     "z": 63,
+     "mood": "sad",
+     "sit": 1,
+     "ground": 0.5,
+     "tears": 0.3
+    },
+    {
+     "id": "K",
+     "x": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1.3,
+       -2.6
+      ]
+     ],
+     "z": 55.6,
+     "mood": "happy",
+     "run": [
+      [
+       0,
+       0.45
+      ],
+      [
+       1.3,
+       0,
+       "step"
+      ]
+     ],
+     "hold": 1,
+     "holdChick": "curious"
+    }
+   ]
+  },
+  {
+   "at": "d-0.06",
+   "light": "gold",
+   "blur": 7,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -2.6,
+     1.75,
+     55.6
+    ],
+    "from": [
+     0.5,
+     0.2,
+     -6.6
+    ],
+    "to": [
+     0.4,
+     0.15,
+     -5.6
+    ],
+    "fov": 44
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": -2.6,
+     "z": 55.6,
+     "mood": "happy",
+     "hold": 1,
+     "holdChick": [
+      [
+       0,
+       "curious"
+      ],
+      [
+       0.9,
+       "joy"
+      ]
+     ],
+     "look": -8
+    }
+   ],
+   "over": [
+    {
+     "type": "like",
+     "hit": 0.5,
+     "y": 300,
+     "hy": 1250
+    }
+   ]
+  },
+  {
+   "at": "d.end+0.04",
+   "light": "gold",
+   "blur": 8,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -6,
+     2.3,
+     63
+    ],
+    "from": [
+     0,
+     0.25,
+     -5.8
+    ],
+    "to": [
+     0,
+     0.2,
+     -4.6
+    ],
+    "fov": 40,
+    "punch": [
+     0.38
+    ]
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -6,
+     "z": 63,
+     "mood": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       0.38,
+       "shock"
+      ]
+     ],
+     "sit": 1,
+     "ground": 0.5,
+     "tears": 0.2,
+     "look": [
+      [
+       0,
+       -4
+      ],
+      [
+       0.38,
+       10,
+       "step"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "at": "f-0.05",
+   "light": "dusk",
+   "blur": 4,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "pos": [
+     -5.3,
+     1.1,
+     [
+      [
+       0,
+       57.2
+      ],
+      [
+       1.1,
+       56.4
+      ]
+     ]
+    ],
+    "look": [
+     -6,
+     2.8,
+     63
+    ],
+    "fov": 50,
+    "shake": {
+     "v": 0.02,
+     "abs": [
+      0.04,
+      9
+     ]
+    },
+    "punch": [
+     0.1
+    ]
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -6,
+     "z": 63,
+     "mood": "angry",
+     "y": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.6,
+       "out"
+      ]
+     ],
+     "scale": 1.08
+    }
+   ],
+   "over": [
+    {
+     "type": "word",
+     "from": 0.12,
+     "text": "BAWK!",
+     "x": 540,
+     "y": 520,
+     "size": 110,
+     "color": "#e8433f",
+     "rot": -0.1,
+     "rise": 20
+    }
+   ]
+  },
+  {
+   "at": "f+1.12",
+   "light": "dusk",
+   "blur": 4,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "chase",
+    "z": {
+     "lin": [
+      55,
+      -7.5
+     ]
+    },
+    "h": 3.4,
+    "ly": 1.4,
+    "fov": 54
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": {
+      "v": 0.6,
+      "sin": [
+       0.35,
+       3
+      ]
+     },
+     "z": {
+      "lin": [
+       53.6,
+       -7.5
+      ]
+     },
+     "mood": "scared",
+     "run": 1,
+     "hold": 1,
+     "holdChick": "scared"
+    },
+    {
+     "id": "H",
+     "x": {
+      "v": -0.9,
+      "abs": [
+       0.25,
+       8
+      ]
+     },
+     "z": {
+      "lin": [
+       58.4,
+       -8
+      ]
+     },
+     "y": {
+      "v": 0.8,
+      "abs": [
+       0.4,
+       8
+      ]
+     },
+     "tilt": {
+      "v": -0.15,
+      "abs": [
+       0.08,
+       8
+      ]
+     },
+     "scale": 1.4,
+     "mood": "angry",
+     "run": 1
+    }
+   ],
+   "dust": [
+    -1.9,
+    {
+     "lin": [
+      61.5,
+      -7.5
+     ]
+    }
+   ],
+   "over": [
+    {
+     "type": "lines",
+     "n": 12,
+     "dir": 1,
+     "alpha": 0.5
+    }
+   ]
+  },
+  {
+   "at": "f+2.4",
+   "light": "dusk",
+   "blur": 2,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "pos": [
+     -1.2,
+     4.3,
+     [
+      [
+       0,
+       43.6
+      ],
+      [
+       1.1,
+       44.4
+      ]
+     ]
+    ],
+    "look": [
+     -2.4,
+     1.1,
+     53.5
+    ],
+    "fov": 48,
+    "punch": [
+     0.3
+    ]
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": [
+      [
+       0,
+       -0.4
+      ],
+      [
+       0.3,
+       -0.9,
+       "out"
+      ]
+     ],
+     "z": [
+      [
+       0,
+       51.4
+      ],
+      [
+       0.3,
+       52.3,
+       "out"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "scared"
+      ],
+      [
+       0.3,
+       "sad"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       0.3,
+       0.55,
+       "out"
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.3,
+       -0.5,
+       "in"
+      ]
+     ]
+    },
+    {
+     "id": "C",
+     "x": [
+      [
+       0,
+       -1.2
+      ],
+      [
+       0.45,
+       -2.4,
+       "out"
+      ]
+     ],
+     "z": [
+      [
+       0,
+       52
+      ],
+      [
+       0.45,
+       53.6,
+       "out"
+      ]
+     ],
+     "mood": "scared",
+     "y": {
+      "arc": [
+       0.8,
+       0,
+       0.45
+      ]
+     }
+    },
+    {
+     "id": "H",
+     "x": [
+      [
+       0,
+       -3.4
+      ],
+      [
+       0.9,
+       -4.6
+      ]
+     ],
+     "z": [
+      [
+       0,
+       55.4
+      ],
+      [
+       0.9,
+       58.4
+      ]
+     ],
+     "mood": "angry",
+     "run": [
+      [
+       0,
+       0.6
+      ],
+      [
+       0.9,
+       0,
+       "step"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "at": "f.end+0.02",
+   "light": "dusk",
+   "blur": 7,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -0.9,
+     1.7,
+     52.3
+    ],
+    "from": [
+     0.2,
+     0.25,
+     -5.2
+    ],
+    "to": [
+     0.1,
+     0.15,
+     -4.4
+    ],
+    "fov": 42
+   },
+   "chars": [
+    {
+     "id": "K",
+     "x": -0.9,
+     "z": 52.3,
+     "mood": "sad",
+     "tilt": 0.12,
+     "y": -0.35,
+     "look": -6
+    }
+   ]
+  },
+  {
+   "at": "g-0.05",
+   "light": "dusk",
+   "blur": 7,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -2.4,
+     0.75,
+     53.6
+    ],
+    "from": [
+     0.2,
+     0.15,
+     -3.4
+    ],
+    "to": [
+     0.1,
+     0.1,
+     -2.8
+    ],
+    "fov": 40
+   },
+   "chars": [
+    {
+     "id": "C",
+     "x": -2.4,
+     "z": 53.6,
+     "mood": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       0.55,
+       "curious"
+      ]
+     ],
+     "tears": [
+      [
+       0,
+       0.4
+      ],
+      [
+       0.55,
+       0,
+       "step"
+      ]
+     ],
+     "look": [
+      [
+       0,
+       0
+      ],
+      [
+       0.55,
+       12,
+       "step"
+      ]
+     ],
+     "run": [
+      [
+       0,
+       0.6
+      ],
+      [
+       0.35,
+       0,
+       "step"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "at": "g+1.12",
+   "light": "dusk",
+   "blur": 8,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -2.4,
+     0.8,
+     53.6
+    ],
+    "from": [
+     -0.1,
+     0.1,
+     -2.6
+    ],
+    "to": [
+     -0.1,
+     0.08,
+     -2.1
+    ],
+    "fov": 38,
+    "punch": [
+     0.2
+    ]
+   },
+   "chars": [
+    {
+     "id": "C",
+     "x": -2.4,
+     "z": 53.6,
+     "mood": [
+      [
+       0,
+       "curious"
+      ],
+      [
+       0.18,
+       "peeping"
+      ]
+     ],
+     "hop": [
+      0.08,
+      12
+     ]
+    }
+   ],
+   "over": [
+    {
+     "type": "word",
+     "from": 0.2,
+     "text": "peep!",
+     "anchor": "C",
+     "dy": 0.5,
+     "dx": 160,
+     "size": 80,
+     "bubble": 1,
+     "color": "#ff8a2a",
+     "rot": 0.08
+    },
+    {
+     "type": "word",
+     "from": 0.55,
+     "text": "peep...",
+     "anchor": "C",
+     "dy": 0.75,
+     "dx": -170,
+     "size": 60,
+     "bubble": 1,
+     "color": "#ff8a2a",
+     "rot": -0.1
+    }
+   ]
+  },
+  {
+   "at": "h-0.05",
+   "light": "dusk",
+   "blur": 8,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -4.6,
+     2.4,
+     58.4
+    ],
+    "from": [
+     0,
+     0.2,
+     -6
+    ],
+    "to": [
+     0,
+     0.2,
+     -5.4
+    ],
+    "fov": 40,
+    "punch": [
+     0.05
+    ]
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -4.6,
+     "z": 58.4,
+     "mood": "shock",
+     "look": -10
+    }
+   ]
+  },
+  {
+   "at": "h+0.86",
+   "light": "dusk",
+   "blur": 8,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -4.6,
+     2.3,
+     58.4
+    ],
+    "from": [
+     0,
+     0.2,
+     -5.6
+    ],
+    "to": [
+     0,
+     0.15,
+     -4.6
+    ],
+    "fov": 38,
+    "ease": "l"
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -4.6,
+     "z": 58.4,
+     "mood": [
+      [
+       0,
+       "hope"
+      ]
+     ],
+     "tears": [
+      [
+       0,
+       0
+      ],
+      [
+       1.2,
+       0.7
+      ]
+     ],
+     "look": -10
+    }
+   ],
+   "over": [
+    {
+     "type": "sparkles",
+     "from": 0.6,
+     "anchor": "H",
+     "dy": 0.3,
+     "n": 8,
+     "r": 300,
+     "s": 18
+    }
+   ]
+  },
+  {
+   "at": "i-0.05",
+   "light": "dusk",
+   "blur": 4,
+   "slow": 0.35,
+   "world": {
+    "nestEgg0": false
+   },
+   "rays": {
+    "alpha": 0.16
+   },
+   "cam": {
+    "pos": [
+     {
+      "lin": [
+       -6.4,
+       0.6
+      ]
+     },
+     2.0,
+     47.6
+    ],
+    "look": [
+     {
+      "lin": [
+       -3.4,
+       0.25
+      ]
+     },
+     1.6,
+     55
+    ],
+    "fov": 46,
+    "punch": [
+     1.25
+    ],
+    "punchAmt": 0.2
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": [
+      [
+       0,
+       -4.6
+      ],
+      [
+       1.25,
+       -2.9,
+       "l"
+      ]
+     ],
+     "z": [
+      [
+       0,
+       58.4
+      ],
+      [
+       1.25,
+       54.4,
+       "l"
+      ]
+     ],
+     "mood": "joy",
+     "run": [
+      [
+       0,
+       0.9
+      ],
+      [
+       1.25,
+       0,
+       "step"
+      ]
+     ],
+     "y": {
+      "arc": [
+       0.9,
+       0,
+       1.25
+      ]
+     }
+    },
+    {
+     "id": "C",
+     "x": -2.4,
+     "z": 53.6,
+     "mood": [
+      [
+       0,
+       "curious"
+      ],
+      [
+       0.9,
+       "joy"
+      ]
+     ],
+     "run": [
+      [
+       0,
+       0.7
+      ],
+      [
+       1.0,
+       0,
+       "step"
+      ]
+     ],
+     "hop": [
+      0.2,
+      8
+     ]
+    },
+    {
+     "id": "K",
+     "x": -0.9,
+     "z": 52.3,
+     "mood": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       1.3,
+       "happy"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.12
+      ],
+      [
+       1.3,
+       0
+      ]
+     ],
+     "y": -0.35
+    }
+   ],
+   "over": [
+    {
+     "type": "hearts",
+     "from": 1.2,
+     "x": 540,
+     "y": 1150,
+     "n": 16
+    }
+   ]
+  },
+  {
+   "at": "i+1.4",
+   "light": "dusk",
+   "blur": 7,
+   "world": {
+    "nestEgg0": false
+   },
+   "rays": {
+    "alpha": 0.2
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -2.6,
+     1.7,
+     54.5
+    ],
+    "from": [
+     0.3,
+     0.3,
+     -5.6
+    ],
+    "to": [
+     0.2,
+     0.2,
+     -4.4
+    ],
+    "fov": 42,
+    "ease": "l"
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -3.0,
+     "z": 54.7,
+     "mood": [
+      [
+       0,
+       "love"
+      ],
+      [
+       1.4,
+       "cry"
+      ]
+     ],
+     "tears": [
+      [
+       1.4,
+       0
+      ],
+      [
+       2,
+       0.6
+      ]
+     ]
+    },
+    {
+     "id": "C",
+     "x": -2.05,
+     "z": 54.2,
+     "mood": "joy",
+     "hop": [
+      0.1,
+      7
+     ]
+    }
+   ],
+   "over": [
+    {
+     "type": "hearts",
+     "from": -0.3,
+     "x": 540,
+     "y": 1050,
+     "n": 14
+    },
+    {
+     "type": "sparkles",
+     "anchor": "H",
+     "dy": 0.2,
+     "n": 10,
+     "r": 360,
+     "s": 20
+    }
+   ]
+  },
+  {
+   "at": "j-0.06",
+   "light": "dusk",
+   "blur": 6,
+   "world": {
+    "nestEgg0": false
+   },
+   "rays": {
+    "alpha": 0.14
+   },
+   "cam": {
+    "pos": [
+     -2.0,
+     2.8,
+     {
+      "lin": [
+       46.4,
+       0.6
+      ]
+     }
+    ],
+    "look": [
+     -2.2,
+     1.9,
+     56
+    ],
+    "fov": 48
+   },
+   "chars": [
+    {
+     "id": "H",
+     "x": -3.2,
+     "z": 55.6,
+     "mood": "love"
+    },
+    {
+     "id": "C",
+     "x": -2.0,
+     "z": 54.6,
+     "mood": "joy",
+     "hop": [
+      0.15,
+      8
+     ]
+    },
+    {
+     "id": "K",
+     "x": -0.5,
+     "z": 54.2,
+     "mood": "joy"
+    }
+   ],
+   "over": [
+    {
+     "type": "bubbles",
+     "from": 0.2,
+     "texts": [
+      "PART 3",
+      "PART 3!",
+      "part 3 pls",
+      "PART 3"
+     ],
+     "stagger": 0.13
+    }
+   ]
+  },
+  {
+   "at": "k-0.06",
+   "light": "dusk",
+   "blur": 7,
+   "world": {
+    "nestEgg0": false
+   },
+   "cam": {
+    "preset": "push",
+    "at": [
+     -2.4,
+     0.55,
+     54.4
+    ],
+    "from": [
+     0.6,
+     0.7,
+     -4.6
+    ],
+    "to": [
+     0.5,
+     0.6,
+     -4.0
+    ],
+    "fov": 44
+   },
+   "chars": [
+    {
+     "id": "C",
+     "x": -2.3,
+     "z": 54.4,
+     "mood": "sleepy"
+    },
+    {
+     "id": "H",
+     "x": -4.8,
+     "z": 57.8,
+     "mood": "love"
+    },
+    {
+     "id": "K",
+     "x": -0.6,
+     "z": 55.6,
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "at": "END-0.62",
+   "repeat": 0,
+   "uOffset": -0.62,
+   "note": "loop: the last frames are the opening crack"
+  }
+ ],
+ "music": {
+  "level": 0.36,
+  "parts": [
+   {
+    "type": "arp",
+    "from": 0,
+    "to": "b-0.1",
+    "step": 0.215,
+    "amp": 0.3,
+    "prog": [
+     "Am",
+     "F"
+    ],
+    "strings": 0.05
+   },
+   {
+    "type": "arp",
+    "from": "b",
+    "to": "e-0.1",
+    "step": 0.3,
+    "amp": 0.28,
+    "prog": [
+     "F",
+     "C",
+     "G",
+     "Am"
+    ],
+    "strings": 0.08
+   },
+   {
+    "type": "melody",
+    "from": "b+0.15",
+    "beat": 0.3,
+    "notes": [
+     4,
+     7,
+     9,
+     7,
+     4,
+     2,
+     4,
+     null,
+     4,
+     7,
+     9,
+     12,
+     11,
+     9,
+     7,
+     null
+    ],
+    "amp": 0.2,
+    "oct": 12
+   },
+   {
+    "type": "arp",
+    "from": "e",
+    "to": "d.end",
+    "step": 0.36,
+    "amp": 0.28,
+    "prog": [
+     "F",
+     "G",
+     "Am",
+     "G"
+    ],
+    "strings": 0.1
+   },
+   {
+    "type": "melody",
+    "from": "e+0.2",
+    "beat": 0.36,
+    "notes": [
+     4,
+     7,
+     9,
+     7,
+     4,
+     2,
+     4,
+     null
+    ],
+    "amp": 0.13,
+    "oct": 12
+   },
+   {
+    "type": "note",
+    "at": "d.end+0.1",
+    "semi": 16,
+    "amp": 0.18
+   },
+   {
+    "type": "arp",
+    "from": "f",
+    "to": "f.end",
+    "step": 0.2,
+    "amp": 0.32,
+    "prog": [
+     "Am",
+     "F"
+    ],
+    "strings": 0.06
+   },
+   {
+    "type": "arp",
+    "from": "g",
+    "to": "i-0.1",
+    "step": 0.78,
+    "amp": 0.32,
+    "prog": [
+     "Am",
+     "F"
+    ],
+    "bass": false,
+    "strings": 0.07
+   },
+   {
+    "type": "note",
+    "at": "h-0.3",
+    "semi": 12,
+    "amp": 0.2
+   },
+   {
+    "type": "arp",
+    "from": "i",
+    "to": "j",
+    "step": 0.3,
+    "amp": 0.36,
+    "prog": [
+     "C",
+     "G",
+     "Am",
+     "F"
+    ],
+    "oct": 12,
+    "bass": true,
+    "strings": 0.22,
+    "mel": 0.9
+   },
+   {
+    "type": "melody",
+    "from": "i+0.3",
+    "beat": 0.3,
+    "notes": [
+     4,
+     7,
+     9,
+     12,
+     11,
+     9,
+     7,
+     null,
+     12,
+     null,
+     9,
+     null
+    ],
+    "amp": 0.24,
+    "oct": 24
+   },
+   {
+    "type": "arp",
+    "from": "j",
+    "to": "N-0.62",
+    "step": 0.25,
+    "amp": 0.27,
+    "prog": [
+     "F",
+     "G"
+    ],
+    "strings": 0.07
+   },
+   {
+    "type": "arp",
+    "from": "N-0.62",
+    "to": "N",
+    "step": 0.215,
+    "amp": 0.3,
+    "prog": [
+     "Am"
+    ]
+   }
+  ],
+  "gain": [
+   [
+    0,
+    1
+   ],
+   [
+    "f.end",
+    1
+   ],
+   [
+    "f.end+0.15",
+    0.22
+   ],
+   [
+    "g-0.1",
+    0.4
+   ],
+   [
+    "g+0.2",
+    1.0
+   ],
+   [
+    "i",
+    1.1
+   ],
+   [
+    "i+0.6",
+    1.6
+   ],
+   [
+    "j",
+    1.2
+   ],
+   [
+    "N",
+    1
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "name": "crack",
+   "at": 0.02,
+   "amp": 0.5
+  },
+  {
+   "name": "crack",
+   "at": 0.42,
+   "amp": 0.35,
+   "rate": 1.1
+  },
+  {
+   "name": "swish",
+   "at": "b-0.06",
+   "amp": 0.22
+  },
+  {
+   "name": "swish",
+   "at": "c-0.05",
+   "amp": 0.22
+  },
+  {
+   "name": "swish",
+   "at": "f+1.12",
+   "amp": 0.24,
+   "rate": 1.1
+  },
+  {
+   "name": "swish",
+   "at": "i-0.05",
+   "amp": 0.2,
+   "rate": 0.85
+  },
+  {
+   "name": "swish",
+   "at": "N-0.62",
+   "amp": 0.2
+  },
+  {
+   "name": "tick",
+   "at": "b+1.62",
+   "amp": 0.16,
+   "rate": 1.3,
+   "rateStep": 0.03,
+   "len": 0.12,
+   "cue": false,
+   "n": 10,
+   "span": 1.1,
+   "pow": 1.2
+  },
+  {
+   "name": "crack",
+   "at": "c+0.45",
+   "amp": 0.55,
+   "rate": 0.9
+  },
+  {
+   "name": "peep1",
+   "at": "c+1.56",
+   "amp": 0.35
+  },
+  {
+   "name": "click",
+   "at": "d+0.44",
+   "amp": 0.45
+  },
+  {
+   "name": "pop",
+   "at": "d+0.52",
+   "amp": 0.24
+  },
+  {
+   "name": "heart",
+   "at": "d.end+0.42",
+   "amp": 0.5,
+   "align": false
+  },
+  {
+   "name": "cluck",
+   "at": "f+0.07",
+   "amp": 0.45
+  },
+  {
+   "name": "cluck",
+   "at": "f+1.4",
+   "amp": 0.3,
+   "rate": 1.15
+  },
+  {
+   "name": "thud",
+   "at": "f+2.7",
+   "amp": 0.4
+  },
+  {
+   "name": "sting",
+   "at": "f.end+0.1",
+   "amp": 0.45,
+   "align": false,
+   "fade": 0.6
+  },
+  {
+   "name": "peep",
+   "at": "g+1.32",
+   "amp": 0.4
+  },
+  {
+   "name": "heart",
+   "at": "h-0.02",
+   "amp": 0.45,
+   "align": false
+  },
+  {
+   "name": "whoosh",
+   "at": "i+0.3",
+   "amp": 0.3
+  },
+  {
+   "name": "thud",
+   "at": "i+1.2",
+   "amp": 0.3,
+   "rate": 0.8
+  },
+  {
+   "name": "sparkle",
+   "at": "i+1.25",
+   "amp": 0.3,
+   "fade": 0.4
+  },
+  {
+   "name": "pop",
+   "at": "j+0.14",
+   "amp": 0.14,
+   "rate": 1,
+   "rateStep": 0.07,
+   "cue": false,
+   "n": 4,
+   "every": 0.13
+  }
+ ],
+ "loudness": {
+  "target": -14.2,
+  "limit": 0.8
+ },
+ "package": {
+  "title": "The Chicken Boss In Steal An Egg Lost Her Egg 🥚😢 #roblox #stealanegg",
+  "backups": [
+   "The Mother Boss In Steal An Egg Never Forgot 🐣😭 #roblox #stealanegg",
+   "The Chicken Boss In Steal An Egg Met Her Baby 🐣❤️ #roblox #stealanegg"
+  ],
+  "description": "I stole the Chicken's egg in Steal An Egg... and kept it warm for 100 days. 🥚\nThen it hatched. But a baby chick only has one real home.\n\nPart 2 of the Chicken story (Part 1: The Slowest Boss In Steal An Egg).\nComment PART 3 so the chick gets its first day! 🐣\n\n#roblox #stealanegg #robloxanimation #robloxstory #shorts\n@Kairox",
+  "tags": "roblox,steal an egg,steal an egg roblox,roblox animation,roblox story,roblox shorts,steal an egg chicken,chicken boss,roblox sad story,emotional roblox,roblox egg,baby chick,roblox chicken,roblox noob,kairox,roblox animation story,sad roblox animation,steal an egg part 2"
+ },
+ "cover": "h+1.95",
+ "coverShot": {
+  "t": 1.0,
+  "light": "gold",
+  "blur": 9,
+  "rays": {
+   "alpha": 0.24
+  },
+  "world": {
+   "nestEgg0": false
+  },
+  "cam": {
+   "pos": [
+    -2.85,
+    1.25,
+    48.4
+   ],
+   "look": [
+    -2.85,
+    1.75,
+    56
+   ],
+   "fov": 40
+  },
+  "chars": [
+   {
+    "id": "H",
+    "x": -3.25,
+    "z": 56.6,
+    "mood": "hope",
+    "tears": 0.55,
+    "look": -6
+   },
+   {
+    "id": "C",
+    "x": -2.45,
+    "z": 52.6,
+    "mood": "peeping",
+    "look": -8
+   }
+  ],
+  "over": [
+   {
+    "type": "hearts",
+    "from": -0.6,
+    "x": 540,
+    "y": 1050,
+    "n": 5
+   }
+  ]
+ }
+}
