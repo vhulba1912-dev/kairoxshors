@@ -128,7 +128,29 @@ def package(ep):
     tags=P.get('tags','');assert len(tags)<500,f'tags {len(tags)} chars'
     md=f"# {ep}\n\n**Title:** {P.get('title','')}\n\n**Backups:**\n"+''.join(f'- {b}\n' for b in P.get('backups',[]))+f"\n**Description:**\n\n{P.get('description','')}\n\n**Tags** ({len(tags)} chars):\n\n{tags}\n\nCTR is not guaranteed; A/B the title and cover if Studio offers it.\n"
     open(d+'/package.md','w').write(md);print(md)
+STAGE_OUT={'build':'story.json','render':'video.mp4','mix':'{ep}.mp4','qa':'qa.json','package':'package.md'}
+def stage_output(ep,s):return os.path.join(D(ep),STAGE_OUT[s].format(ep=ep))
+STAGES={'build':lambda ep:build(ep),'render':lambda ep:render(ep,True),'mix':lambda ep:mix(ep),'qa':lambda ep:qa(ep),'package':lambda ep:package(ep)}
+def day(eps):
+    """build -> render -> mix -> qa -> package for each episode, one at a time (renders are CPU-bound).
+    A stage is skipped only if its done-marker AND its output exist, so a crash or a wiped container resumes cleanly.
+    A failing QA stops that episode and moves on to the next."""
+    R={}
+    for ep in eps:
+        R[ep]={};os.makedirs(D(ep)+'/.done',exist_ok=True);dirty=False
+        for s in STAGES:
+            mk=D(ep)+'/.done/'+s
+            if not dirty and os.path.exists(mk) and os.path.exists(stage_output(ep,s)):R[ep][s]='skip';continue
+            dirty=True  # a stage that runs makes every later stage stale
+            try:ok=STAGES[s](ep)
+            except SystemExit as e:ok=False;print(ep,s,'stopped:',e)
+            if ok is False:R[ep][s]='FAIL';break
+            open(mk,'w').close();R[ep][s]='ok'
+    print('\n'+'ep'.ljust(20)+''.join(s.ljust(9) for s in STAGES))
+    for ep,r in R.items():print(ep.ljust(20)+''.join(r.get(s,'-').ljust(9) for s in STAGES))
+    return R
 if __name__=='__main__':
+    if sys.argv[1:2]==['day']:R=day(sys.argv[2:]);sys.exit(0 if all('FAIL' not in r.values() for r in R.values()) else 1)
     if sys.argv[1:2]==['ideas']:run(['python3','engine/ideas.py']);sys.exit()
     if len(sys.argv)<3:sys.exit(__doc__)
     c,ep=sys.argv[1],sys.argv[2]
