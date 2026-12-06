@@ -58,7 +58,7 @@ def compile_story(beats,tm,seed=1):
         nxt=tm['lines'][ids[i+1]][0] if i+1<n else tm['end']
         ctx={'beat':b,'idx':i,'id':lid,'start':s,'end':e,'next':nxt,'total':tm['end'],'light':light_for(beats,i),'seed':seed,
              'cuts':phrase_cuts(tm['words'][lid],text,s),'words':tm['words'][lid],'setting':beats.get('setting','nest'),
-             'rel':lambda t,lid=lid:rel(lid,t,tm)}
+             'rel':lambda t,lid=lid:rel(lid,t,tm),'cast':st['cast'],'boss':beats['boss'],'baby':beats['baby']}
         if b.get('shots'):r={'shots':copy.deepcopy(b['shots'])}
         else:r=scenes.SCENES.get(b['scene'],scenes.SCENES['wide'])(ctx)
         sh=r['shots']
@@ -66,7 +66,7 @@ def compile_story(beats,tm,seed=1):
             w=rel(lid,s-0.06,tm);sh[0]['at']=w;st['fx']['whips'].append(w);st['sfx'].append({**DEF['swish'],'at':w})
         if i==0:sh[0]['at']=0
         if b['scene']=='like' and not any(o.get('type')=='like' for o in sh[0].get('over',[])):
-            sh[0].setdefault('over',[]).append({'type':'like','hit':0.5,'y':300,'hy':1750})
+            sh[0].setdefault('over',[]).append({'type':'like','hit':0.5,'y':250,'hy':1750})
         st['shots']+=sh;st['sfx']+=r.get('sfx',[])
         for k in ('dips','flashes'):st['fx'][k]+=r.get('fx',{}).get(k,[])
         st['music']['parts'].append(music_part(r.get('mood',scenes.MOOD.get(b['scene'],'sad')),0 if i==0 else lid,rel(ids[i+1],nxt-0.1,tm) if i+1<n else 'END'))

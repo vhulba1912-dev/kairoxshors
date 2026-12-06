@@ -27,9 +27,29 @@ def shot_times(ep):
 def new(ep,src='_template'):
     if os.path.exists(D(ep)):sys.exit(f'{ep} exists')
     os.makedirs(D(ep));shutil.copy(D(src)+'/story.json',D(ep)+'/story.json');print('edit',D(ep)+'/story.json','then: python make.py all',ep)
-def voice(ep):
+def comma_variants(say,missed):
+    """rewrites that make the TTS pause before each misheard word: a comma, then an ellipsis (never before the first word)"""
+    out=[]
+    for mark in (',','...'):
+        s=say
+        for w in missed:s=re.sub(r'(?<=[A-Za-z0-9])[,.]*\s+('+re.escape(w)+r')\b',mark+r' \1',s,count=1,flags=re.I)
+        out.append(s)
+    return out
+def _tts(ep,only=None):
     ko=json.load(open(D(ep)+'/story.json')).get('voice',{}).get('engine')=='kokoro'
-    run(['uv','run','-q']+(['--python','3.12','--with','kokoro','--with','soundfile'] if ko else ['--with','ptts'])+['--with','numpy','python','engine/audio.py','voice',ep]);align(ep)
+    run(['uv','run','-q']+(['--python','3.12','--with','kokoro','--with','soundfile'] if ko else ['--with','ptts'])+['--with','numpy','python','engine/audio.py','voice',ep]+(['--only',','.join(only)] if only else []))
+def _misheard(ep):align(ep);return timing(ep).get('misheard',{})
+def voice(ep,tries=2):
+    """TTS every line, check it with Whisper, re-voice only misheard lines with a pause before the missed words; stop loudly if it never heard right"""
+    _tts(ep)
+    for k in range(tries+1):
+        miss=_misheard(ep)
+        if not miss:return
+        if k==tries:i=next(iter(miss));sys.exit(f"line {i} still misheard: {miss[i]}; reword it in beats.json")
+        p=D(ep)+'/story.json';S=json.load(open(p))
+        for L in S['lines']:
+            if L['id'] in miss:L['say']=comma_variants(L.get('say',re.sub(r'\s*/\s*',' ',L['text'])),miss[L['id']])[k]
+        json.dump(S,open(p,'w'),indent=1,ensure_ascii=False);print('re-voicing',miss,flush=True);_tts(ep,list(miss))
 def align(ep):run(['uv','run','-q','--with','faster-whisper','--with','av<14','python','engine/align.py',ep])
 def build(ep,seed=None):
     """beats.json -> voice (only if the spoken lines changed) -> story.json via engine/compile.py -> stills"""

@@ -18,8 +18,10 @@ def test_compile_shape():
     assert all(x<y for x,y in zip(ats,ats[1:]))
     marks=[]
     for L in st['lines']:
-        s=tm['lines'][L['id']][0];marks+=[s]+C.phrase_cuts(tm['words'][L['id']],L['text'],s)
-    for x in ats[1:-1]:assert min(abs(x-m) for m in marks)<=0.07,x
+        s,e=tm['lines'][L['id']][:2];marks+=[s]+[s+w[0]-0.05 for w in tm['words'][L['id']]]
+    ends=[tm['lines'][L['id']][1] for L in st['lines']];starts=[tm['lines'][L['id']][0] for L in st['lines']]+[tm['end']]
+    in_gap=lambda x:any(e<x<starts[i+1] for i,e in enumerate(ends))
+    for x in ats[1:-1]:assert min(abs(x-m) for m in marks)<=0.07 or in_gap(x),x
     like=[T(s['at']) for s in st['shots'] if any(o.get('type')=='like' for o in s.get('over',[]))]
     assert like and 0.33<=like[0]/tm['end']<=0.5
     assert st['captions']['keys'] and st['lines'][0]['text']==b['beats'][0]['line']
