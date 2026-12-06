@@ -128,6 +128,8 @@ def log_built(ep,b):
 def package(ep):
     d=D(ep);v=d+'/video.mp4'
     if not os.path.exists(v) or subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=height','-of','csv=p=0',v],capture_output=True,text=True).stdout.strip()!='1920':sys.exit('draft video, render final first')
+    q=d+'/qa.json'
+    if not os.path.exists(q) or json.load(open(q)).get('PASS') is not True:sys.exit('QA has not passed; run make.py qa '+ep+' first')
     S=json.load(open(d+'/story.json'));P=S.get('package',{})
     if os.path.exists(d+'/beats.json'):log_built(ep,json.load(open(d+'/beats.json')))
     if 'coverShot' in S:run(UVP+['engine/shot.py',ep,'cover',str(S['coverShot'].get('t',1.0)),'shot'])
@@ -139,21 +141,38 @@ def package(ep):
 STAGE_OUT={'build':'story.json','render':'video.mp4','mix':'{ep}.mp4','qa':'qa.json','package':'package.md'}
 def stage_output(ep,s):return os.path.join(D(ep),STAGE_OUT[s].format(ep=ep))
 STAGES={'build':lambda ep:build(ep),'render':lambda ep:render(ep,True),'mix':lambda ep:mix(ep),'qa':lambda ep:qa(ep),'package':lambda ep:package(ep)}
+def inputs_hash(ep):
+    """what a build is made from: beats.json + engine defaults; a change re-runs build and everything after it"""
+    import hashlib;h=hashlib.sha1()
+    for f in (D(ep)+'/beats.json',os.path.join(E,'defaults.json')):
+        if os.path.exists(f):h.update(open(f,'rb').read())
+    return h.hexdigest()
+def stage_done(ep,s):
+    mk=D(ep)+'/.done/'+s;o=stage_output(ep,s)
+    if not (os.path.exists(mk) and os.path.exists(o)):return False
+    if s=='build':return open(mk).read()==inputs_hash(ep)
+    if s=='qa':
+        try:return json.load(open(o)).get('PASS') is True
+        except ValueError:return False
+    return True
 def day(eps):
     """build -> render -> mix -> qa -> package for each episode, one at a time (renders are CPU-bound).
-    A stage is skipped only if its done-marker AND its output exist, so a crash or a wiped container resumes cleanly.
-    A failing QA stops that episode and moves on to the next."""
-    R={}
+    A stage is skipped only if its done-marker AND its output exist (build: inputs unchanged; qa: PASS), so a crash,
+    an edit or a wiped container resumes cleanly. A stage that runs clears its own and every later marker first.
+    A failing stage stops that episode and moves on to the next."""
+    R={};names=list(STAGES)
     for ep in eps:
         R[ep]={};os.makedirs(D(ep)+'/.done',exist_ok=True);dirty=False
-        for s in STAGES:
-            mk=D(ep)+'/.done/'+s
-            if not dirty and os.path.exists(mk) and os.path.exists(stage_output(ep,s)):R[ep][s]='skip';continue
-            dirty=True  # a stage that runs makes every later stage stale
+        for i,s in enumerate(names):
+            if not dirty and stage_done(ep,s):R[ep][s]='skip';continue
+            dirty=True
+            for later in names[i:]:
+                if os.path.exists(D(ep)+'/.done/'+later):os.remove(D(ep)+'/.done/'+later)
             try:ok=STAGES[s](ep)
             except SystemExit as e:ok=False;print(ep,s,'stopped:',e)
+            except Exception as e:ok=False;print(ep,s,'error:',repr(e))
             if ok is False:R[ep][s]='FAIL';break
-            open(mk,'w').close();R[ep][s]='ok'
+            open(D(ep)+'/.done/'+s,'w').write(inputs_hash(ep) if s=='build' else '');R[ep][s]='ok'
     print('\n'+'ep'.ljust(20)+''.join(s.ljust(9) for s in STAGES))
     for ep,r in R.items():print(ep.ljust(20)+''.join(r.get(s,'-').ljust(9) for s in STAGES))
     return R
@@ -178,5 +197,7 @@ if __name__=='__main__':
     elif c=='package':package(ep)
     elif c=='all':
         if not os.path.exists(D(ep)+'/timing.json'):voice(ep)
-        stills(ep);render(ep,True);mix(ep);qa(ep);package(ep)
+        stills(ep);render(ep,True);mix(ep)
+        if not qa(ep):sys.exit('QA failed, see qa_sheet.png')
+        package(ep)
     else:sys.exit(__doc__)

@@ -40,9 +40,11 @@ with sync_playwright() as p:
         FPS=15 if DRAFT else 30;END=g.evaluate('END');N=int(END*FPS);a=int(float(A[0])*FPS) if A else 0;z=int(float(A[1])*FPS) if len(A)>1 else N
         outp=EPD+('/video_draft.mp4' if DRAFT else '/video.mp4' if (a,z)==(0,N) else f'/part_{a}_{z}.mp4')
         vf='-vf scale=540:960 -crf 23' if DRAFT else '-crf 17'
-        ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -framerate {FPS} -i - {vf} -c:v libx264 -pix_fmt yuv420p "{outp}"',stdin=subprocess.PIPE,shell=True);t0=time.time()
+        ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -framerate {FPS} -i - {vf} -c:v libx264 -pix_fmt yuv420p "{outp}.tmp.mp4"',stdin=subprocess.PIPE,shell=True);t0=time.time()
         for f in range(a,z):
             ff.stdin.write(get(f/FPS,.85 if DRAFT else .94))
             if (f-a)%60==0 and f>a:el=time.time()-t0;print(f'{f-a}/{z-a} frames, {el:.0f}s, ETA {el/(f-a)*(z-f):.0f}s',flush=True)
-        ff.stdin.close();ff.wait();print('done',outp,round(time.time()-t0),'s',e[:3])
+        ff.stdin.close();ff.wait()
+        if ff.returncode:sys.exit('ffmpeg failed')
+        os.replace(outp+'.tmp.mp4',outp);print('done',outp,round(time.time()-t0),'s',e[:3])
 s.shutdown()

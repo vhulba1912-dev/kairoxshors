@@ -3,3 +3,4 @@
 |---|---|---|---|---|
 | ep01_chicken | slow boss | hen | nest | built |
 | ep02_hatched | lost egg | hen | nest | built |
+| ep03_owl | watcher reveal | owl | snow | built |

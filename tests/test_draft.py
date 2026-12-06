@@ -29,3 +29,13 @@ def test_log_built_appends_once(tmp_path,monkeypatch):
     make.log_built('ep03_owl',b);make.log_built('ep03_owl',b)
     rows=(tmp_path/'log.md').read_text().splitlines()
     assert rows[-1]=='| ep03_owl | watcher reveal | owl | snow | built |' and len(rows)==4
+
+def test_package_requires_qa_pass():
+    d=make.D(EP);os.makedirs(d,exist_ok=True)
+    try:
+        json.dump({'package':{}},open(d+'/story.json','w'))
+        subprocess.run(['ffmpeg','-y','-v','error','-f','lavfi','-i','testsrc=s=1080x1920:d=1','-pix_fmt','yuv420p',d+'/video.mp4'],check=True)
+        with pytest.raises(SystemExit,match='QA has not passed'):make.package(EP)
+        json.dump({'PASS':False},open(d+'/qa.json','w'))
+        with pytest.raises(SystemExit,match='QA has not passed'):make.package(EP)
+    finally:shutil.rmtree(d)
