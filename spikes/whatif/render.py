@@ -12,6 +12,7 @@ with sync_playwright() as p:
     try:g.wait_for_function('window.ready',timeout=60000)
     finally:
         if e:print('ERRORS',e)
+    import json;json.dump({'K':g.evaluate('window.K'),'CUT':g.evaluate('window.CUT'),'END':g.evaluate('window.END')},open(OUT+'/keys.json','w'),indent=1)
     get=lambda t,q=.93:base64.b64decode(g.evaluate(f'(render({t}),document.getElementById("out").toDataURL("image/jpeg",{q}))').split(',')[1])
     if mode=='stills':
         d=OUT+'/stills';os.makedirs(d,exist_ok=True);ts=sys.argv[2:]
