@@ -1,0 +1,10 @@
+{"voice":{"engine":"kokoro","name":"am_michael","pitch":1.0},"start":0.35,"tail":0.9,
+ "lines":[
+  {"id":"l1","text":"You blink.","speed":1.0,"gap":0.55},
+  {"id":"l2","text":"Plus one hundred dollars.","say":"Plus, one hundred dollars.","speed":1.1,"gap":0.25},
+  {"id":"l3","text":"You blink again. Another hundred.","speed":1.12,"gap":0.3},
+  {"id":"l4","text":"Every blink pays you a hundred bucks.","speed":1.12,"gap":0.3},
+  {"id":"l5","text":"And you blink fifteen times a minute.","speed":1.15,"gap":0.25},
+  {"id":"l6","text":"That's one point four million dollars a day.","speed":1.1,"gap":0.45},
+  {"id":"l7","text":"Then something gets in your eye.","say":"Then... something gets in your eye.","speed":1.0,"gap":0.2}
+ ]}
