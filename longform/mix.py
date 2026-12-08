@@ -12,6 +12,7 @@ def add(b,at,x,a=1.0):
     x=x[:max(0,N-i)];b[i:i+len(x)]+=x*a
 for i,(a,b,_) in TM['lines'].items():add(vo,a,rd(f'{D}/vo/{i}.wav'))
 S={n[:-4]:rd(f'{SX}/{n}') for n in os.listdir(SX) if n.endswith('.wav')}
+S['click']=np.convolve(S['click'],np.hanning(15)/np.hanning(15).sum()*2.2,'same')  # raw impulse rings in AAC (+2 dB TP); soften
 tt=np.arange(int(.6*SR))/SR;S['sub']=np.sin(2*np.pi*np.cumsum(np.linspace(95,38,len(tt)))/SR)*np.exp(-tt*6)
 for at,n,g,r in CU['cues']:add(fx,at,rate(S[n],r) if r!=1 else S[n],g)
 # music: sections [t0, t1, style]; styles change tempo / progression / register / pad
@@ -32,8 +33,8 @@ for t0,t1,st in CU['music']:
 env=np.convolve(np.abs(vo),np.ones(2400)/2400,'same');mu*=1-.65*np.clip(env/(np.percentile(env[env>0],95)*.15),0,1)
 mix=(vo+fx*.75+mu)[:int(END*SR)];f32=D+'/mix.f32';mix.astype(np.float32).tofile(f32)
 src=['-f','f32le','-ar',str(SR),'-ac','1','-i',f32];pan='pan=stereo|c0=c0|c1=c0'
-m=subprocess.run(['ffmpeg','-v','info']+src+['-af',pan+',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
+m=subprocess.run(['ffmpeg','-v','info']+src+['-af',pan+',loudnorm=I=-13.7:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 j=json.loads(m[m.rindex('{'):m.rindex('}')+1])
-af=f"{pan},loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.71:attack=2:release=60:level=false"
+af=f"{pan},loudnorm=I=-13.7:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.75:attack=2:release=60:level=false"
 subprocess.run(['ffmpeg','-y','-v','error']+src+['-af',af,'-ar',str(SR),D+'/mix.wav'],check=True);os.remove(f32)
 subprocess.run(['ffmpeg','-y','-v','error','-i',D+'/video_silent.mp4','-i',D+'/mix.wav','-c:v','copy','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart',f'{D}/{ep}.mp4'],check=True);print('ok',f'{D}/{ep}.mp4')
