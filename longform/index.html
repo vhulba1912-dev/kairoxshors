@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset=utf-8>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<style>body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id=out width=1920 height=1080></canvas>
+<script type=module>
+const ep=new URLSearchParams(location.search).get('ep');
+const K=await import('./kit.js');await K.load(ep);
+const m=await import(`../episodes/${ep}/shots.js`);m.default(K);
+</script></body></html>
