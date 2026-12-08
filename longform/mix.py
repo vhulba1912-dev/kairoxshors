@@ -34,6 +34,6 @@ mix=(vo+fx*.75+mu)[:int(END*SR)];f32=D+'/mix.f32';mix.astype(np.float32).tofile(
 src=['-f','f32le','-ar',str(SR),'-ac','1','-i',f32];pan='pan=stereo|c0=c0|c1=c0'
 m=subprocess.run(['ffmpeg','-v','info']+src+['-af',pan+',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 j=json.loads(m[m.rindex('{'):m.rindex('}')+1])
-af=f"{pan},loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.79:attack=2:release=60:level=false"
+af=f"{pan},loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.71:attack=2:release=60:level=false"
 subprocess.run(['ffmpeg','-y','-v','error']+src+['-af',af,'-ar',str(SR),D+'/mix.wav'],check=True);os.remove(f32)
-subprocess.run(['ffmpeg','-y','-v','error','-i',D+'/video_silent.mp4','-i',D+'/mix.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'{D}/{ep}.mp4'],check=True);print('ok',f'{D}/{ep}.mp4')
+subprocess.run(['ffmpeg','-y','-v','error','-i',D+'/video_silent.mp4','-i',D+'/mix.wav','-c:v','copy','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart',f'{D}/{ep}.mp4'],check=True);print('ok',f'{D}/{ep}.mp4')
