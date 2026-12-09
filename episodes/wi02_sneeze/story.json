@@ -1,0 +1,686 @@
+{
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "pitch": 1.0
+ },
+ "start": 0.35,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "a0_00",
+   "who": "N",
+   "text": "Every time you sneeze, you teleport.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a0_01",
+   "who": "N",
+   "text": "The first time, you land in the middle of the road. In your pajamas. Holding toast.",
+   "speed": 1.04,
+   "gap": 0.9
+  },
+  {
+   "id": "a0_02",
+   "who": "N",
+   "text": "By Tuesday, you'll beat the fastest kid in school without running a single step.",
+   "speed": 1.04,
+   "gap": 0.35
+  },
+  {
+   "id": "a0_03",
+   "who": "N",
+   "text": "By Thursday, two million people will have watched you vanish.",
+   "speed": 1.04,
+   "gap": 0.35
+  },
+  {
+   "id": "a0_04",
+   "who": "N",
+   "text": "And on Friday night, at the top of a broken Ferris wheel, the kid who hates you most will need you to sneeze.",
+   "speed": 1.04,
+   "gap": 0.5
+  },
+  {
+   "id": "a0_05",
+   "who": "N",
+   "text": "So what if every sneeze teleported you?",
+   "speed": 1.04,
+   "gap": 1.6
+  },
+  {
+   "id": "a1_00",
+   "who": "N",
+   "text": "Monday, 7:02 a.m. Dad's making eggs. Dad loves pepper.",
+   "speed": 1.04,
+   "gap": 0.4,
+   "say": "Monday, seven-oh-two A.M. Dad's making eggs. Dad loves pepper."
+  },
+  {
+   "id": "a1_01",
+   "who": "N",
+   "text": "Your nose starts to tickle. You look out the window.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a1_02",
+   "who": "Y",
+   "text": "Ah... ah... CHOO!",
+   "speed": 1.0,
+   "gap": 0.5,
+   "voice": "am_echo",
+   "say": "Ah, ah... CHOO!"
+  },
+  {
+   "id": "a1_03",
+   "who": "N",
+   "text": "Your eyes shut. And then you're outside.",
+   "speed": 1.04,
+   "gap": 1.2
+  },
+  {
+   "id": "a1_04",
+   "who": "N",
+   "text": "Middle of the road. Pajamas. Still holding your toast.",
+   "speed": 1.04,
+   "gap": 1.4
+  },
+  {
+   "id": "a1_05",
+   "who": "P",
+   "text": "Dude. Did you just... pop?",
+   "speed": 1.0,
+   "gap": 0.4,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a1_06",
+   "who": "N",
+   "text": "This is Pip. Your best friend. He films everything.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a1_07",
+   "who": "P",
+   "text": "Do it again! For science. And for content.",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a1_08",
+   "who": "N",
+   "text": "So you test it. Pepper. Look at the treehouse.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a1_09",
+   "who": "Y",
+   "text": "Ah... CHOO!",
+   "speed": 1.0,
+   "gap": 0.9,
+   "voice": "am_echo",
+   "say": "Ah... CHOO!"
+  },
+  {
+   "id": "a1_10",
+   "who": "N",
+   "text": "Rule one: you land wherever you were looking when your eyes closed.",
+   "speed": 1.04,
+   "gap": 0.3,
+   "say": "Rule... one: you land wherever you were looking when your eyes closed."
+  },
+  {
+   "id": "a1_11",
+   "who": "N",
+   "text": "And they always close. Almost nobody can keep their eyes open in a sneeze. It's a reflex.",
+   "speed": 1.04,
+   "gap": 0.5
+  },
+  {
+   "id": "a1_12",
+   "who": "N",
+   "text": "You try the duck pond at the end of the street.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a1_13",
+   "who": "Y",
+   "text": "CHOO!",
+   "speed": 1.0,
+   "gap": 0.8,
+   "voice": "am_echo",
+   "say": "CHOO!"
+  },
+  {
+   "id": "a1_14",
+   "who": "N",
+   "text": "The ducks are not impressed.",
+   "speed": 1.04,
+   "gap": 0.4
+  },
+  {
+   "id": "a1_15",
+   "who": "N",
+   "text": "Rule two: only as far as you can see.",
+   "speed": 1.04,
+   "gap": 0.3,
+   "say": "Rule... two: only as far as you can see."
+  },
+  {
+   "id": "a1_16",
+   "who": "N",
+   "text": "Rule three: whatever you're holding comes with you.",
+   "speed": 1.04,
+   "gap": 0.5
+  },
+  {
+   "id": "a1_17",
+   "who": "P",
+   "text": "You know what else makes people sneeze? Sunlight.",
+   "speed": 1.0,
+   "gap": 0.3,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a1_18",
+   "who": "N",
+   "text": "It's real. About one in four people sneeze when they look at bright light. And you're one of them.",
+   "speed": 1.04,
+   "gap": 0.4
+  },
+  {
+   "id": "a1_19",
+   "who": "P",
+   "text": "You're a solar-powered teleporter!",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a1_20",
+   "who": "P",
+   "text": "One rule. Never sneeze in my room. If you look at that poster...",
+   "speed": 1.0,
+   "gap": 0.3,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a1_21",
+   "who": "Y",
+   "text": "I am not going to Egypt.",
+   "speed": 1.0,
+   "gap": 0.8,
+   "voice": "am_echo"
+  },
+  {
+   "id": "a2_00",
+   "who": "N",
+   "text": "Then there's Dash.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a2_01",
+   "who": "N",
+   "text": "Forty-seven races. Zero losses. And he makes sure everyone knows it.",
+   "speed": 1.04,
+   "gap": 0.3,
+   "say": "Forty-seven races. Zero losses. And he makes sure everyone knows it."
+  },
+  {
+   "id": "a2_02",
+   "who": "D",
+   "text": "Hey, Sneezy. Try to finish this time.",
+   "speed": 1.0,
+   "gap": 0.4,
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "a2_03",
+   "who": "N",
+   "text": "Dash is the fastest kid in school. He's also the only kid who has never climbed the rope in gym.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a2_04",
+   "who": "D",
+   "text": "Bad shoelace.",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "a2_05",
+   "who": "N",
+   "text": "Gym. One hundred meters. Sun in your eyes.",
+   "speed": 1.04,
+   "gap": 0.4,
+   "say": "Gym... One hundred meters. Sun in your eyes."
+  },
+  {
+   "id": "a2_06",
+   "who": "N",
+   "text": "You don't run. You just look at the finish line.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a2_07",
+   "who": "Y",
+   "text": "Ah... CHOO!",
+   "speed": 1.0,
+   "gap": 1.0,
+   "voice": "am_echo",
+   "say": "Ah... CHOO!"
+  },
+  {
+   "id": "a2_08",
+   "who": "N",
+   "text": "Dash: forty-seven. You: one.",
+   "speed": 1.04,
+   "gap": 0.3,
+   "say": "Dash: forty-seven. You: one."
+  },
+  {
+   "id": "a2_09",
+   "who": "D",
+   "text": "He cheated! Nobody's that fast!",
+   "speed": 1.0,
+   "gap": 0.5,
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "a2_10",
+   "who": "N",
+   "text": "Pip posts it. By Thursday, two million views.",
+   "speed": 1.04,
+   "gap": 0.5,
+   "say": "Pip posts it. By Thursday... two million views."
+  },
+  {
+   "id": "a2_11",
+   "who": "N",
+   "text": "And Dash spends the whole week trying to catch you.",
+   "speed": 1.04,
+   "gap": 0.4
+  },
+  {
+   "id": "a2_12",
+   "who": "N",
+   "text": "Tuesday, he chases you across the field. You sneeze onto the bus.",
+   "speed": 1.04,
+   "gap": 0.8
+  },
+  {
+   "id": "a2_13",
+   "who": "N",
+   "text": "Wednesday, he waits by your locker. You sneeze to the front of the lunch line. First in line, for the first time in history.",
+   "speed": 1.04,
+   "gap": 0.5
+  },
+  {
+   "id": "a2_14",
+   "who": "D",
+   "text": "I'm gonna catch you!",
+   "speed": 1.0,
+   "gap": 0.8,
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "a3_00",
+   "who": "N",
+   "text": "Thursday, the pollen count hits ten.",
+   "speed": 1.04,
+   "gap": 0.3,
+   "say": "Thursday, the pollen count hits... ten."
+  },
+  {
+   "id": "a3_01",
+   "who": "N",
+   "text": "And you can't stop sneezing.",
+   "speed": 1.04,
+   "gap": 1.6
+  },
+  {
+   "id": "a3_02",
+   "who": "N",
+   "text": "In math class, you feel one coming. So you try to hold it in.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a3_03",
+   "who": "P",
+   "text": "Don't! A guy tore his throat holding in a sneeze!",
+   "speed": 1.0,
+   "gap": 0.3,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a3_04",
+   "who": "N",
+   "text": "That's real too. In 2018, a man pinched his nose shut, held in a sneeze, and spent a week in hospital.",
+   "speed": 1.04,
+   "gap": 0.4,
+   "say": "That's real too. In twenty eighteen, a man pinched his nose shut, held in a sneeze, and spent a week in hospital."
+  },
+  {
+   "id": "a3_05",
+   "who": "N",
+   "text": "So you let it go.",
+   "speed": 1.04,
+   "gap": 0.2
+  },
+  {
+   "id": "a3_06",
+   "who": "Y",
+   "text": "CHOO!",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_echo",
+   "say": "CHOO!"
+  },
+  {
+   "id": "a3_07",
+   "who": "N",
+   "text": "You were looking at the door. The door said Principal.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a3_08",
+   "who": "G",
+   "text": "Sit down.",
+   "speed": 1.0,
+   "gap": 0.8,
+   "voice": "bm_george"
+  },
+  {
+   "id": "a3_09",
+   "who": "N",
+   "text": "That night you figure it out. If your eyes see nothing, you go nowhere.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a3_10",
+   "who": "N",
+   "text": "So you tape your swim goggles black.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a3_11",
+   "who": "P",
+   "text": "You look ridiculous.",
+   "speed": 1.0,
+   "gap": 0.2,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a3_12",
+   "who": "Y",
+   "text": "I look like I'm staying put.",
+   "speed": 1.0,
+   "gap": 0.8,
+   "voice": "am_echo"
+  },
+  {
+   "id": "a4_00",
+   "who": "N",
+   "text": "Friday night. The fair. Wind, pollen, and you in black goggles.",
+   "speed": 1.04,
+   "gap": 0.4
+  },
+  {
+   "id": "a4_01",
+   "who": "N",
+   "text": "Dash is there too. His team dares him to ride the Ferris wheel. He can't say no in front of them.",
+   "speed": 1.04,
+   "gap": 0.5
+  },
+  {
+   "id": "a4_02",
+   "who": "N",
+   "text": "Then the wind hits. The wheel stops. Dash's car stops at the very top.",
+   "speed": 1.04,
+   "gap": 0.4
+  },
+  {
+   "id": "a4_03",
+   "who": "N",
+   "text": "And it tips.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a4_04",
+   "who": "D",
+   "text": "Help! Somebody help!",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "a4_05",
+   "who": "N",
+   "text": "The fire truck is twenty minutes away. The wind is getting worse.",
+   "speed": 1.04,
+   "gap": 0.4,
+   "say": "The fire truck is... twenty minutes away. The wind is getting worse."
+  },
+  {
+   "id": "a4_06",
+   "who": "P",
+   "text": "You can get up there!",
+   "speed": 1.0,
+   "gap": 0.3,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a4_07",
+   "who": "Y",
+   "text": "Only if I can see it.",
+   "speed": 1.0,
+   "gap": 0.4,
+   "voice": "am_echo"
+  },
+  {
+   "id": "a4_08",
+   "who": "N",
+   "text": "Goggles off. Eyes on the top car. And the pollen gets you first.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a4_09",
+   "who": "Y",
+   "text": "CHOO!",
+   "speed": 1.0,
+   "gap": 0.7,
+   "voice": "am_echo",
+   "say": "CHOO!"
+  },
+  {
+   "id": "a4_10",
+   "who": "N",
+   "text": "Cotton candy. You were looking at the wrong thing.",
+   "speed": 1.04,
+   "gap": 0.4
+  },
+  {
+   "id": "a4_11",
+   "who": "N",
+   "text": "You need a sneeze on purpose. That means bright light. And it's night.",
+   "speed": 1.04,
+   "gap": 0.4
+  },
+  {
+   "id": "a4_12",
+   "who": "N",
+   "text": "Pip holds up his phone flash. You keep your eyes on the top car.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a4_13",
+   "who": "Y",
+   "text": "Ah... ah... CHOO!",
+   "speed": 1.0,
+   "gap": 0.8,
+   "voice": "am_echo",
+   "say": "Ah, ah... CHOO!"
+  },
+  {
+   "id": "a4_14",
+   "who": "N",
+   "text": "Dash is frozen. He has never climbed the rope in gym. Dash is scared of heights.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a4_15",
+   "who": "Y",
+   "text": "Don't look down. Look at me. Grab my hand.",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_echo"
+  },
+  {
+   "id": "a4_16",
+   "who": "N",
+   "text": "The car snaps.",
+   "speed": 1.04,
+   "gap": 1.0
+  },
+  {
+   "id": "a4_17",
+   "who": "N",
+   "text": "You're falling. You need one more sneeze, and you need it now.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a4_18",
+   "who": "N",
+   "text": "You look at the only safe thing you can see. The duck pond.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a4_19",
+   "who": "N",
+   "text": "And down on the ground, Pip does what Pip always does.",
+   "speed": 1.04,
+   "gap": 0.2
+  },
+  {
+   "id": "a4_20",
+   "who": "P",
+   "text": "Content!",
+   "speed": 1.0,
+   "gap": 0.3,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a4_21",
+   "who": "Y",
+   "text": "CHOO!",
+   "speed": 1.0,
+   "gap": 1.2,
+   "voice": "am_echo",
+   "say": "CHOO!"
+  },
+  {
+   "id": "a4_22",
+   "who": "N",
+   "text": "The ducks are still not impressed.",
+   "speed": 1.04,
+   "gap": 0.8
+  },
+  {
+   "id": "a5_00",
+   "who": "D",
+   "text": "You still cheated.",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "a5_01",
+   "who": "D",
+   "text": "Thanks.",
+   "speed": 1.0,
+   "gap": 0.6,
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "a5_02",
+   "who": "N",
+   "text": "The rescue video gets thirty million views. Dash screams in all of them.",
+   "speed": 1.04,
+   "gap": 0.4,
+   "say": "The rescue video gets... thirty million views. Dash screams in all of them."
+  },
+  {
+   "id": "a5_03",
+   "who": "N",
+   "text": "So now Dash is teaching you to actually run.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a5_04",
+   "who": "N",
+   "text": "And you're teaching Dash to look up.",
+   "speed": 1.04,
+   "gap": 0.9
+  },
+  {
+   "id": "a6_00",
+   "who": "N",
+   "text": "Then on Sunday, you catch a cold. At Pip's house.",
+   "speed": 1.04,
+   "gap": 0.3
+  },
+  {
+   "id": "a6_01",
+   "who": "P",
+   "text": "Don't. Look. At the poster.",
+   "speed": 1.0,
+   "gap": 0.3,
+   "voice": "am_puck"
+  },
+  {
+   "id": "a6_02",
+   "who": "Y",
+   "text": "Ah... ah... CHOO!",
+   "speed": 1.0,
+   "gap": 1.2,
+   "voice": "am_echo",
+   "say": "Ah, ah... CHOO!"
+  },
+  {
+   "id": "a6_03",
+   "who": "N",
+   "text": "Egypt. 3 a.m. No shoes, no pepper. And the sun doesn't come up for another four hours.",
+   "speed": 1.04,
+   "gap": 0.5,
+   "say": "Egypt. Three A.M. No shoes, no pepper. And the sun doesn't come up for another four hours."
+  },
+  {
+   "id": "a6_04",
+   "who": "N",
+   "text": "Would you want the sneeze? And where would you look first? Tell me in the comments.",
+   "speed": 1.04,
+   "gap": 0.6
+  }
+ ]
+}

@@ -12,7 +12,8 @@ def add(b,at,x,a=1.0):
     x=x[:max(0,N-i)];b[i:i+len(x)]+=x*a
 for i,(a,b,_) in TM['lines'].items():add(vo,a,rd(f'{D}/vo/{i}.wav'))
 S={n[:-4]:rd(f'{SX}/{n}') for n in os.listdir(SX) if n.endswith('.wav')}
-S['click']=np.convolve(S['click'],np.hanning(15)/np.hanning(15).sum()*2.2,'same')  # raw impulse rings in AAC (+2 dB TP); soften
+soft=lambda x,n,g:np.convolve(x,np.hanning(n)/np.hanning(n).sum()*g,'same')  # raw impulses ring in AAC (+2 dB TP); soften
+S['click']=soft(S['click'],15,2.2);S['step']=soft(S['step'],11,1.6)
 tt=np.arange(int(.6*SR))/SR;S['sub']=np.sin(2*np.pi*np.cumsum(np.linspace(95,38,len(tt)))/SR)*np.exp(-tt*6)
 for at,n,g,r in CU['cues']:add(fx,at,rate(S[n],r) if r!=1 else S[n],g)
 # music: sections [t0, t1, style]; styles change tempo / progression / register / pad
