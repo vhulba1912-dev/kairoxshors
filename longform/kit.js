@@ -159,7 +159,7 @@ function hud(t,t0,t1){if(t<t0||t>=t1)return;const a=eo((t-t0)/.4),n=vBlinks(t),s
  o.font='34px L';o.textAlign='left';o.textBaseline='middle';o.fillStyle='#d9cfe6';o.fillText(lab,-pw+88,3);
  o.save();o.translate(-pw+112+w1+w2/2,2);o.scale(pk,pk);txt(val,0,0,50,CASH,{sw:9,shadow:false});o.restore();o.restore();}
 // ---------- events attached to a shot: stamps, sfx words, shakes, flashes ----------
-const CUES=[];export const cue=(t,n,g=1,r=1)=>CUES.push([+t.toFixed(3),n,g,r]);
+const CUES=[];export const cue=(t,n,g=1,r=1,pan=0)=>CUES.push([+t.toFixed(3),n,g,r,+pan.toFixed(2)]);// pan -1 (left) .. 1 (right)
 const SHAKES=[],FLASH=[];
 export function shake(t,amp=20){SHAKES.push([t,amp]);}export function flashAt(t,m=.5,d=.2){FLASH.push([t,d,m]);}
 function shakeXY(t){let a=0;for(const[t0,amp]of SHAKES){const u=t-t0;if(u>=0&&u<.4)a=Math.max(a,amp*(1-u/.4));}return[(rnd(Math.floor(t*30))-.5)*2*a,(rnd(Math.floor(t*30)+.5)-.5)*2*a];}
