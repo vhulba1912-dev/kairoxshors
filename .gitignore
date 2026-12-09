@@ -16,3 +16,5 @@ episodes/ep02_rebuilt/
 .claude/skills/editing-videos/library/music/
 .done/
 vo/.lines
+episodes/*/sheet.png
+episodes/*/stills/
