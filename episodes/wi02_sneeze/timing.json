@@ -3739,5 +3739,47 @@
    ]
   ]
  },
- "wordsrc": "tts"
+ "wordsrc": "tts",
+ "misheard": {
+  "a1_09": [
+   "ah"
+  ],
+  "a1_13": [
+   "choo"
+  ],
+  "a2_01": [
+   "fortyseven"
+  ],
+  "a2_05": [
+   "one"
+  ],
+  "a2_07": [
+   "ah"
+  ],
+  "a2_08": [
+   "fortyseven",
+   "one"
+  ],
+  "a2_10": [
+   "two"
+  ],
+  "a3_00": [
+   "ten"
+  ],
+  "a3_06": [
+   "choo"
+  ],
+  "a4_05": [
+   "twenty"
+  ],
+  "a4_09": [
+   "choo"
+  ],
+  "a4_21": [
+   "choo"
+  ],
+  "a5_02": [
+   "thirty"
+  ]
+ }
 }
