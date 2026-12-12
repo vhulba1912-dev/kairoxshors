@@ -18,3 +18,8 @@ episodes/ep02_rebuilt/
 vo/.lines
 episodes/*/sheet.png
 episodes/*/stills/
+loops/*/stills/
+loops/*/*.mp4
+loops/*/mix.wav
+loops/*/sheet.png
+loops/*/chunks.txt
