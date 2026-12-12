@@ -1,8 +1,8 @@
-# Loop 01 — Ripple Floors (7.2 s, seamless, 60 fps)
+# Loop 01 — Ripple Floors (6.4 s, seamless, 60 fps, 4 floors per loop)
 
 ## Title (pick one)
 1. The Hole That Never Fills 🕳️ | Satisfying 3D Loop
-2. 300 Cubes Grow Around One Hole… It Never Closes 🧊
+2. 400 Cubes Grow Around One Hole… It Never Closes 🧊
 3. Every Floor Fills Except One 🕳️ #oddlysatisfying
 
 ## Description
