@@ -4,6 +4,7 @@
 <canvas id=out width=1080 height=1920></canvas>
 <script type=module>
 const name=new URLSearchParams(location.search).get('loop');
+const F=new FontFace('Brand','url(./brand.ttf)');await F.load();document.fonts.add(F);
 const E=await import('./engine.js');const L=await import(`./${name}/loop.js`);
 L.default(E);window.T=E.S.T;window.CUES=E.S.cues;window.render=E.frame;window.ready=true;
 </script></body></html>
